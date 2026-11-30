@@ -178,7 +178,7 @@ export async function publish_resource_pr(opts: {
   });
   if (!tree.ok || !tree.data.sha) return { ok: false, error: `Failed to create tree (HTTP ${tree.status}): ${tree.text.slice(0, 160)}` };
 
-  const msg = is_update ? `update: resource ${slug}` : `add: resource ${slug}`;
+  const msg = `${is_update ? 'update' : 'add'}: resource ${slug} (@${login})`;
   const commit = await gh<{ sha?: string }>(opts.token, `/repos/${upstream}/git/commits`, {
     method: 'POST',
     body: JSON.stringify({
@@ -304,7 +304,7 @@ export async function remove_resource_pr(opts: {
   const commit = await gh<{ sha?: string }>(opts.token, `/repos/${upstream}/git/commits`, {
     method: 'POST',
     body: JSON.stringify({
-      message: `remove: resource ${leaf}`,
+      message: `remove: resource ${leaf} (@${opts.actor})`,
       tree: tree.data.sha,
       parents: [base_sha]
     })
