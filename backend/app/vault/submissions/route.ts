@@ -40,6 +40,18 @@ async function gh(token: string, path: string, init: RequestInit = {}) {
   return { ok: res.ok, status: res.status, data, text };
 }
 
+async function resource_entries(token: string, repo: string, branch: string): Promise<{ id: string; is_submodule: boolean }[] | null> {
+  const root = await gh(token, `/repos/${repo}/git/trees/${encodeURIComponent(branch)}`);
+  const dir_sha = (root.data as { tree?: { path: string; sha: string }[] }).tree?.find((e) => e.path === 'resources')?.sha;
+  if (!root.ok || !dir_sha) return null;
+
+  const dir = await gh(token, `/repos/${repo}/git/trees/${dir_sha}`);
+  if (!dir.ok) return null;
+  return ((dir.data as { tree?: { path: string; type: string }[] }).tree || [])
+    .filter((e) => e.type === 'tree' || e.type === 'commit')
+    .map((e) => ({ id: e.path, is_submodule: e.type === 'commit' }));
+}
+
 function parse_resource(title: string, body?: string | null) {
   const body_name = body?.match(/^##\s*(?:Add|Update|Remove)\s+resource:\s*(.+)$/im)?.[1]?.trim();
   const title_slug = title.match(/^(?:add|update|remove):\s*resource\s+(.+)$/i)?.[1]?.trim();
@@ -105,14 +117,14 @@ export async function GET(req: Request) {
 
   const vault = config_site.info.git.vault;
   const repo = `${vault.user}/${vault.repo}`;
-  const [open_res, vault_json_res, featured_list, resources_res] = await Promise.all([
+  const [open_res, vault_json_res, featured_list, entries] = await Promise.all([
     gh(token, `/repos/${repo}/pulls?state=open&per_page=50`),
     fetch(
       `https://raw.githubusercontent.com/${vault.user}/${vault.repo}/${vault.branch || 'main'}/vault.json`,
       { headers: { 'User-Agent': config_site.info.api.user_agent, Accept: 'application/json' }, cache: 'no-store' }
     ),
     lib_vault_feature.read_featured(token).catch(() => null),
-    gh(token, `/repos/${repo}/contents/resources?ref=${encodeURIComponent(vault.branch || 'main')}`)
+    resource_entries(token, repo, vault.branch || 'main')
   ]);
 
   const open_prs = (Array.isArray(open_res.data) ? open_res.data : []) as GhPr[];
@@ -168,18 +180,16 @@ export async function GET(req: Request) {
     catch { /* */ }
   }
 
-  if (resources_res.ok && Array.isArray(resources_res.data)) {
+  if (entries) {
     const known = new Map(published.map((r) => [r.id, r]));
-    published = (resources_res.data as { name: string; type: string; submodule_git_url?: string }[])
-      .filter((e) => e.type === 'dir' || e.type === 'submodule')
-      .map((e) => known.get(e.name) ?? {
-        id:           e.name,
-        name:         e.name,
+    published = entries
+      .map((e) => known.get(e.id) ?? {
+        id:           e.id,
+        name:         e.id,
         author:       '',
-        path:         `resources/${e.name}`,
-        source_url:   e.submodule_git_url?.replace(/\.git$/, ''),
-        is_submodule: e.type === 'submodule',
-        featured:     featured_list ? featured_list.ids.includes(e.name) : false
+        path:         `resources/${e.id}`,
+        is_submodule: e.is_submodule,
+        featured:     featured_list ? featured_list.ids.includes(e.id) : false
       })
       .sort((a, b) => Number(b.featured) - Number(a.featured) || a.name.toLowerCase().localeCompare(b.name.toLowerCase()));
   }
