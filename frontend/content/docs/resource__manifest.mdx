@@ -68,7 +68,6 @@ version: "1.0.0"
 author_url: "https://github.com/YourName" # Required for Vault
 banner: "https://vital-sandbox.com/logo/neon_background_round.png" # Optional for Vault — defaults to .vault/banner.png next to this resource
 tagline: "One-line summary of what this resource does" # Required for Vault
-featured: false # Required for Vault
 
 description: |  # Required for Vault
   Longer description shown in the Vault modal.
@@ -106,7 +105,6 @@ files:
 | `author_url` | `string` | No | `https://github.com/<author>` | Vault | Link wrapped around the author name |
 | `banner` | `string` | No | `.vault/banner.png` | Vault | Full URL to a banner image. If omitted, Vault uses `<resource>/.vault/banner.png` when that file exists |
 | `tagline` | `string` | No | `"N/A"` | Vault | Short one-line summary |
-| `featured` | `boolean` | No | `false` | Vault | Pins the resource to the top of Vault |
 | `description` | `string` | No | `"N/A"` | Vault | Longer brief summary |
 | `tags` | `string[]` | No | `[]` | Vault | Filters to be used:<br/><VaultTags/> |
 | `dependencies` | `string[]` | No | `[]` | Sandbox | Names of other resources that must be running before this one starts |
