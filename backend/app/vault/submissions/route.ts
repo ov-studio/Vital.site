@@ -3,6 +3,7 @@ import * as lib_auth          from '@/lib/auth';
 import * as lib_github_app    from '@/lib/github_app';
 import * as lib_ratelimit     from '@/lib/ratelimit';
 import * as lib_vault_publish from '@/lib/vault_publish';
+import * as lib_vault_feature from '@/lib/vault_feature';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -104,12 +105,13 @@ export async function GET(req: Request) {
 
   const vault = config_site.info.git.vault;
   const repo = `${vault.user}/${vault.repo}`;
-  const [open_res, vault_json_res] = await Promise.all([
+  const [open_res, vault_json_res, featured_list] = await Promise.all([
     gh(token, `/repos/${repo}/pulls?state=open&per_page=50`),
     fetch(
       `https://raw.githubusercontent.com/${vault.user}/${vault.repo}/${vault.branch || 'main'}/vault.json`,
       { headers: { 'User-Agent': config_site.info.api.user_agent, Accept: 'application/json' }, cache: 'no-store' }
-    )
+    ),
+    lib_vault_feature.read_featured(token).catch(() => null)
   ]);
 
   const open_prs = (Array.isArray(open_res.data) ? open_res.data : []) as GhPr[];
@@ -133,6 +135,7 @@ export async function GET(req: Request) {
     source_url?:   string;
     version?:      string;
     is_submodule?: boolean;
+    featured:      boolean;
   }[] = [];
 
   if (vault_json_res.ok) {
@@ -145,6 +148,7 @@ export async function GET(req: Request) {
           source_url?:   string;
           version?:      string;
           is_submodule?: boolean;
+          featured?:     boolean;
         }[];
       };
       published = (vj.resources || [])
@@ -155,7 +159,8 @@ export async function GET(req: Request) {
           path: `resources/${r.id}`,
           source_url: r.source_url,
           version: r.version,
-          is_submodule: Boolean(r.is_submodule)
+          is_submodule: Boolean(r.is_submodule),
+          featured: featured_list ? featured_list.ids.includes(r.id || '') : Boolean(r.featured)
         }))
         .filter((r) => r.id);
     }
@@ -186,6 +191,19 @@ export async function POST(req: Request) {
   const action = typeof body?.action === 'string' ? body.action : '';
   const vault = config_site.info.git.vault;
   const repo = `${vault.user}/${vault.repo}`;
+
+  if (action === 'feature') {
+    const id = typeof body?.id === 'string' ? body.id : '';
+    if (!id) return Response.json({ error: 'id required' }, { status: 400 });
+    const result = await lib_vault_feature.set_featured({
+      token,
+      id,
+      featured: Boolean(body?.featured),
+      actor:    session.login
+    });
+    if (!result.ok) return Response.json({ error: result.error }, { status: 400 });
+    return Response.json({ ok: true, featured: result.featured });
+  }
 
   if (action === 'remove') {
     const path = typeof body?.path === 'string' ? body.path : '';
