@@ -398,7 +398,7 @@ function VaultSubmitModal({
           {done.path ? <> at <code>{done.path}</code></> : null}.
           {done.pr_url ? (
             <>
-              {' '}
+              <br/>
               <a href={done.pr_url} target="_blank" rel="noreferrer">
                 View pull request
               </a>
