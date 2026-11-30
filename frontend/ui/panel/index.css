@@ -34,9 +34,9 @@
 
 .ui-panel:has(> .ui-panel-head) > .ui-table-wrap {
   background: var(--bg7);
-  border: 2px solid var(--b15);
+  border: none;
   border-radius: 0 6px 6px 6px;
-  margin-top: -2px;
+  margin-top: -1px;
   position: relative;
   z-index: 1;
   transform: translateZ(0);
