@@ -160,7 +160,7 @@
   animation: slide-up var(--anim-dur) var(--anim-delay-3) forwards;
 }
 
-.ws-page > .sw > .sec-title:first-of-type {
+.ws-page .page-head + .sec-title {
   margin-top: 0;
 }
 
