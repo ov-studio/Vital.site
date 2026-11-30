@@ -98,7 +98,6 @@ export function Workspace() {
   const [accountQ, setAccountQ] = react.useState('');
   const [vaultTab, setVaultTab] = react.useState<'pending' | 'published'>('published');
   const [vaultQ, setVaultQ] = react.useState('');
-  const [removed, setRemoved] = react.useState<Set<string>>(new Set());
   const [q, setQ] = react.useState('');
   const [revealed, setRevealed] = react.useState<Record<string, boolean>>({});
 
@@ -283,7 +282,7 @@ export function Workspace() {
   const staffPending = data?.staffPending ?? [];
   const staffTokens  = data?.staffTokens ?? [];
   const vaultPending = data?.vaultPending ?? [];
-  const vaultPublished = (data?.vaultPublished ?? []).filter((r) => !removed.has(r.id));
+  const vaultPublished = data?.vaultPublished ?? [];
 
   const filtered_my_apps         = lib_search.search_filter(myApps, accountQ, (a) => [a.name, a.login]);
   const filtered_my_vault        = lib_search.search_filter(myVault, accountQ, (r) => [r.name, r.author, r.path]);
@@ -302,9 +301,7 @@ export function Workspace() {
 
   const remove_vault = react.useCallback(async (path: string) => {
     if (!window.confirm('Remove this resource from the vault?')) return;
-    if (await act('/vault/submissions', 'POST', { action: 'remove', path }, 'Failed to remove resource')) {
-      setRemoved((prev) => new Set(prev).add(path.replace(/^resources\//, '')));
-    }
+    await act('/vault/submissions', 'POST', { action: 'remove', path }, 'Failed to remove resource');
   }, [act]);
 
   const error_banner = error && (
