@@ -69,9 +69,13 @@ Anyone with a GitHub account can sign in at `/workspace` and request a server to
 
 ## Vault resources
 
-Users submit a public repo with a root `manifest.yaml` from `/vault`. The backend opens a PR on `Vital.vault` (submodule add/update). Staff review open PRs in `/workspace` → **Vault resources** (Pending / Published / Merged). Merge and remove run as the GitHub App installation, not as a personal account. `/vault/share/:id` serves link-preview tags and redirects to `/vault?modal=:id`, with the resource banner cropped by `/vault/og/:id`.
+Users submit a public repo with a root `manifest.yaml` from `/vault`. The backend opens a PR on `Vital.vault` (submodule add/update).
+
+Staff review open PRs in `/workspace` → **Vault resources** (Pending / Published / Merged). Merge and remove run as the GitHub App installation, not as a personal account.
 
 Staff can feature or unfeature published resources in `/workspace`; the list is stored in `featured.json` on `Vital.vault`.
+
+`/vault/share/:id` serves link-preview tags and redirects to `/vault?modal=:id`, with the resource banner cropped by `/vault/og/:id`.
 
 ## News posts
 
