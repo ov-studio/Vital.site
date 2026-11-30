@@ -77,7 +77,9 @@ Staff can also feature or unfeature published resources there. The list is store
 
 ## News posts
 
-Posts live in [`Vital.news`](https://github.com/ov-studio/Vital.news) as `.mdx` files. Its workflow builds a `news.json` on every push, and `/news` serves that file (cached, with stale fallback) to the frontend, so publishing a post never needs a site rebuild. `/news/share/:slug` serves link-preview tags and redirects to `/news?modal=:slug`, with the post cover cropped by `/news/og/:slug`.
+Posts live in [`Vital.news`](https://github.com/ov-studio/Vital.news) as `.mdx` files. Its workflow builds a `news.json` on every push, and `/news` serves that file (cached, with stale fallback) to the frontend, so publishing a post never needs a site rebuild.
+
+`/news/share/:slug` serves link-preview tags and redirects to `/news?modal=:slug`, with the post cover cropped by `/news/og/:slug`.
 
 ## Structure
 
