@@ -161,7 +161,7 @@
 }
 
 .ws-page > .sw > .sec-title:first-of-type {
-  margin-top: 40px;
+  margin-top: 0;
 }
 
 .ws-page .sec-title + .ui-divider {
