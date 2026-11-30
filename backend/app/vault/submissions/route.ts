@@ -208,13 +208,13 @@ export async function POST(req: Request) {
   if (action === 'remove') {
     const path = typeof body?.path === 'string' ? body.path : '';
     if (!path) return Response.json({ error: 'path required' }, { status: 400 });
-    const result = await lib_vault_publish.remove_resource_pr({
+    const result = await lib_vault_publish.remove_resource({
       token,
       path,
       actor: session.login
     });
     if (!result.ok) return Response.json({ error: result.error }, { status: 400 });
-    return Response.json({ ok: true, pr_url: result.pr_url, path: result.path });
+    return Response.json({ ok: true, path: result.path });
   }
 
   const id = typeof body?.id === 'string' ? body.id : '';

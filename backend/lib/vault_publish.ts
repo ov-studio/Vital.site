@@ -239,12 +239,12 @@ export async function publish_resource_pr(opts: {
   return { ok: true, pr_url: pr.data.html_url, branch, path: sub_path, updated: is_update };
 }
 
-/** Open a PR that removes a vault submodule path. */
-export async function remove_resource_pr(opts: {
+/** Remove a vault submodule path with a direct commit to main. */
+export async function remove_resource(opts: {
   token: string;
   path:  string;
   actor: string;
-}): Promise<PublishResult> {
+}): Promise<{ ok: true; path: string } | { ok: false; error: string }> {
   const vault = config_site.info.git.vault;
   const upstream = `${vault.user}/${vault.repo}`;
   const branch_main = vault.branch || 'main';
@@ -311,37 +311,11 @@ export async function remove_resource_pr(opts: {
   });
   if (!commit.ok || !commit.data.sha) return { ok: false, error: 'Failed to create removal commit' };
 
-  const branch = `vault-remove-${leaf}-${commit.data.sha.slice(0, 7)}`.slice(0, 60);
-  const cr = await gh(opts.token, `/repos/${upstream}/git/refs`, {
-    method: 'POST',
-    body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: commit.data.sha })
+  const upd = await gh(opts.token, `/repos/${upstream}/git/refs/heads/${encodeURIComponent(branch_main)}`, {
+    method: 'PATCH',
+    body: JSON.stringify({ sha: commit.data.sha })
   });
-  if (!cr.ok) {
-    const upd = await gh(opts.token, `/repos/${upstream}/git/refs/heads/${encodeURIComponent(branch)}`, {
-      method: 'PATCH',
-      body: JSON.stringify({ sha: commit.data.sha, force: true })
-    });
-    if (!upd.ok) return { ok: false, error: `Failed to set branch ${branch}` };
-  }
+  if (!upd.ok) return { ok: false, error: `Failed to update ${branch_main} (HTTP ${upd.status})` };
 
-  const pr = await gh<{ html_url?: string }>(opts.token, `/repos/${upstream}/pulls`, {
-    method: 'POST',
-    body: JSON.stringify({
-      title: `remove: resource ${leaf}`,
-      head: branch,
-      base: branch_main,
-      body: [
-        `## Remove resource: ${leaf}`,
-        '',
-        `**Submodule path:** \`${sub_path}\``,
-        `**Requested by:** @${opts.actor}`,
-        '',
-        '---',
-        `Opened via [/vault](${lib_api_url.get_page_url('/vault')}).`
-      ].join('\n')
-    })
-  });
-  if (!pr.ok || !pr.data.html_url) return { ok: false, error: 'Removal branch created but PR failed' };
-
-  return { ok: true, pr_url: pr.data.html_url, branch, path: sub_path, updated: false };
+  return { ok: true, path: sub_path };
 }
