@@ -18,6 +18,7 @@ import * as ui_table         from '@/ui/table';
 import * as ui_search        from '@/ui/search';
 import * as ui_stat          from '@/ui/stat';
 import * as ui_avatar        from '@/ui/avatar';
+import * as ui_badge         from '@/ui/badge';
 import * as react            from 'react';
 import * as lucide           from 'lucide-react';
 import './index.css';
@@ -55,6 +56,7 @@ type VaultPublished = {
   source_url?:   string;
   version?:      string;
   is_submodule?: boolean;
+  featured?:     boolean;
 };
 
 type ApiState = {
@@ -291,6 +293,10 @@ export function Workspace() {
 
   const decide_vault = react.useCallback((id: string, decision: 'approved' | 'rejected') => {
     return act('/vault/submissions', 'POST', { id, decision }, 'Failed');
+  }, [act]);
+
+  const feature_vault = react.useCallback((id: string, featured: boolean) => {
+    return act('/vault/submissions', 'POST', { action: 'feature', id, featured }, 'Failed to update featured');
   }, [act]);
 
   const remove_vault = react.useCallback(async (path: string) => {
@@ -554,6 +560,11 @@ export function Workspace() {
                     value={vaultPublished.length}
                   />
                   <ui_stat.Stat
+                    label="Featured"
+                    icon={<lucide.Star size={16} strokeWidth={2}/>}
+                    value={vaultPublished.filter((r) => r.featured).length}
+                  />
+                  <ui_stat.Stat
                     label="Pending"
                     icon={<lucide.Inbox size={16} strokeWidth={2}/>}
                     value={vaultPending.length}
@@ -594,7 +605,7 @@ export function Workspace() {
 
                   {vaultTab === 'published' && (
                     <ui_table.DataTable
-                      head={['Resource', 'Author', 'Version', '']}
+                      head={['Resource', 'Author', 'Version', 'Featured', '']}
                       rows={filtered_vault_published}
                       rowKey={(r) => r.id}
                       empty={empty_state(
@@ -606,7 +617,9 @@ export function Workspace() {
                           <td><ui_table.TableTitle href={r.source_url} sub={r.path}>{r.name}</ui_table.TableTitle></td>
                           <td>{r.author ? `@${r.author}` : '—'}</td>
                           <td>{r.version || '—'}</td>
+                          <td>{r.featured ? <ui_badge.Badge>Featured</ui_badge.Badge> : '—'}</td>
                           <ui_table.TableActions>
+                            <ui_button.Button variant="action" disabled={busy} onClick={() => feature_vault(r.id, !r.featured)}>{r.featured ? 'Unfeature' : 'Feature'}</ui_button.Button>
                             <ui_button.Button variant="action" danger disabled={busy} onClick={() => remove_vault(r.path)}>Remove</ui_button.Button>
                           </ui_table.TableActions>
                         </>
