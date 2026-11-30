@@ -7,7 +7,7 @@
 }
 
 .tos-effective {
-  margin-bottom: 80px;
+  margin-bottom: 0;
   font-size: .9rem;
   color: var(--text-muted);
 }
@@ -51,6 +51,4 @@
 
 
 /* ── @media ── */
-@media (max-width: 640px) {
-  .tos-effective { margin-bottom: 60px; }
-}
+
