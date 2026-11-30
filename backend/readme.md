@@ -71,6 +71,8 @@ Anyone with a GitHub account can sign in at `/workspace` and request a server to
 
 Users submit a public repo with a root `manifest.yaml` from `/vault`. The backend opens a PR on `Vital.vault` (submodule add/update). Staff review open PRs in `/workspace` → **Vault resources** (Pending / Published / Merged). Merge and remove run as the GitHub App installation, not as a personal account. `/vault/share/:id` serves link-preview tags and redirects to `/vault?modal=:id`, with the resource banner cropped by `/vault/og/:id`.
 
+Staff can feature or unfeature published resources in `/workspace`; the list is stored in `featured.json` on `Vital.vault`.
+
 ## News posts
 
 Posts live in [`Vital.news`](https://github.com/ov-studio/Vital.news) as `.mdx` files. Its workflow builds a `news.json` on every push, and `/news` serves that file (cached, with stale fallback) to the frontend, so publishing a post never needs a site rebuild. `/news/share/:slug` serves link-preview tags and redirects to `/news?modal=:slug`, with the post cover cropped by `/news/og/:slug`.
