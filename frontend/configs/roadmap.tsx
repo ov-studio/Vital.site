@@ -1662,7 +1662,7 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Client] API: gfx.shadow.set_positional_atlas_quadrant_subdiv',  status: 'completed' },
           { label: '[Client] API: gfx.shadow.set_positional_filter_quality',         status: 'completed' },
           { label: '[Client] API: gfx.shadow.set_canvas_texture_size',               status: 'completed' },
-          { label: '[Client] API: gfx.shadow.reset',                                 status: 'completed' }
+          { label: '[Client] API: gfx.shadow.reset_shadow',                          status: 'completed' }
         ]
       },
       {

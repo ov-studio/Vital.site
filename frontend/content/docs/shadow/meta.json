@@ -25,9 +25,7 @@
         "set_positional_atlas_quadrant_subdiv",
         "set_positional_filter_quality",
         "set_canvas_texture_size",
-
-        "---Misc---",
-        "reset",
+        "reset_shadow",
         "..."
     ]
 }

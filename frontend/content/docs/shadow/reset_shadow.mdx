@@ -1,5 +1,5 @@
 ---
-title: gfx.shadow.reset
+title: gfx.shadow.reset_shadow
 description: Restores all shadow settings to the values the engine started with
 badge: client
 ---
@@ -7,7 +7,7 @@ badge: client
 ### Syntax
 
 ```lua
-local status = gfx.shadow.reset()
+local status = gfx.shadow.reset_shadow()
 ```
 
 <Callout type="info">
@@ -34,7 +34,7 @@ local status = gfx.shadow.reset()
 ### Examples
 
 ```lua lineNumbers title="Restore all shadow settings"
-gfx.shadow.reset()
+gfx.shadow.reset_shadow()
 ```
 
 ```lua lineNumbers title="Apply a quality preset and restore it later"
@@ -44,5 +44,5 @@ gfx.shadow.set_directional_filter_quality(gfx.shadow.quality.HIGH)
 gfx.shadow.set_positional_filter_quality(gfx.shadow.quality.HIGH)
 
 -- Back to the engine defaults
-gfx.shadow.reset()
+gfx.shadow.reset_shadow()
 ```
