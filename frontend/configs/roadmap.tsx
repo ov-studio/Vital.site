@@ -2361,6 +2361,7 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Shared] API: self:set_global_rotation',              status: 'completed' },
           { label: '[Shared] API: self:set_quaternion',                   status: 'completed' },
           { label: '[Shared] API: self:set_dimension',                    status: 'completed' },
+          { label: '[Shared] API: self:set_interior',                     status: 'completed' },
           { label: '[Shared] API: self:set_visible',                      status: 'completed' },
           { label: '[Shared] API: self:set_parent',                       status: 'completed' },
           { label: '[Server] API: self:set_syncer',                       status: 'completed' },
