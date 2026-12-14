@@ -1,0 +1,43 @@
+---
+title: self:set_interior
+description: Sets the interior the camera renders
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_interior(
+    interior
+)
+```
+
+<Callout type="idea">
+  **The client only renders the interior of its active camera.**
+
+  - **Active camera** — entities outside the camera's interior are hidden.
+  - **Inactive camera** — the new interior is applied once the camera becomes active.
+  - **With dimensions** — the camera only shows entities that match both its dimension and its interior, see [`self:set_dimension`](/docs/camera/method/set_dimension). Interior `0` is the default.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `int` | interior | Interior id the camera will render, from `0` to `65535` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Set the interior of a camera"
+local entity = core.camera.create()
+
+entity:set_interior(1)
+```

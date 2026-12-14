@@ -1,0 +1,44 @@
+---
+title: self:set_interior
+description: Sets the interior of the particle emitter
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_interior(
+    interior
+)
+```
+
+<Callout type="idea">
+  **Interiors are fully isolated from each other.**
+
+  - **Rendering** — the client only shows entities that match the interior of its active camera.
+  - **Hierarchy** — the interior applies to the entity and all of its children.
+  - **Attached** — a parented entity follows its parent's interior, so setting its own raises an error.
+  - **With dimensions** — an entity is only shown when both its dimension and its interior match the active camera, see [`self:set_dimension`](/docs/gpu_particles/method/set_dimension). Interior `0` is the default.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `int` | interior | Interior id to apply<br/>Must be within `0` to `65535` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Set the interior of a particle emitter"
+local entity = particle.gpu.create()
+
+entity:set_interior(1)
+```

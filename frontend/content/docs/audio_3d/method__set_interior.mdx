@@ -1,0 +1,43 @@
+---
+title: self:set_interior
+description: Sets the interior of the audio-3d instance
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_interior(
+    interior
+)
+```
+
+<Callout type="idea">
+  **Audio is only heard from the interior it is in.**
+
+  - **Hearing** — the client mutes it while its active camera is in another interior, playback keeps running.
+  - **Attached** — a parented instance follows its parent's interior, so setting its own raises an error.
+  - **With dimensions** — audio is only heard when both its dimension and its interior match the active camera, see [`self:set_dimension`](/docs/audio_3d/method/set_dimension). Interior `0` is the default.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `int` | interior | Interior id to apply<br/>Must be within `0` to `65535` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Set the interior of an audio-3d instance"
+local entity = core.audio_3d.create("sounds/ambient.ogg", true)
+
+entity:set_interior(1)
+```

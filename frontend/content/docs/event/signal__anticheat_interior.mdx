@@ -1,0 +1,49 @@
+---
+title: anticheat:interior
+description: Fired when a peer sends an interior change it is not allowed to send
+badge: server
+---
+
+### Signal
+
+```lua
+"anticheat:interior"
+```
+
+<Callout type="info">
+  **This signal is only fired on the server.**
+
+  - **Trigger** — fired when the server rejects data from a peer; it never kicks, your script decides.
+  - **Throttling** — one signal per peer and reason per second; `count` is the violations since the last signal.
+  - **Repeated reports** — a single report can be harmless, act on a repeated `count`, not the first report.
+  - **Kicking** — use [`core.engine.disconnect_peer`](/docs/engine/disconnect_peer) to kick a peer.
+</Callout>
+
+### Arguments
+
+| Type | Name | Description |
+|------|------|-------------|
+| `int` | peer_id | Id of the peer that sent the rejected data |
+| `string` | reason | Why it was rejected, see below |
+| `int` | net_id | Net id of the entity involved |
+| `int` | count | Violations of this reason since the last signal, at least `1` |
+
+### Reasons
+
+| Reason | Description |
+|--------|-------------|
+| `unauthorized` | The peer changed the interior of an entity it is not the syncer of |
+| `invalid` | The interior is outside the valid range |
+| `attached` | The entity is attached to a parent, so it follows its interior |
+
+---
+
+### Example
+
+```lua lineNumbers title="Kick on out-of-range interiors"
+util.event.on("anticheat:interior", function(peer_id, reason, net_id, count)
+    if reason == "invalid" then
+        core.engine.disconnect_peer(peer_id)
+    end
+end)
+```
