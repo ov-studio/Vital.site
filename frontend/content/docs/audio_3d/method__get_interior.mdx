@@ -1,0 +1,32 @@
+---
+title: self:get_interior
+description: Retrieves the interior of the audio-3d instance
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_interior()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `int` | result | Current interior id |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the interior of an audio-3d instance"
+local entity = core.audio_3d.create("sounds/ambient.ogg")
+
+core.engine.print("info", "Audio interior:", entity:get_interior())
+```

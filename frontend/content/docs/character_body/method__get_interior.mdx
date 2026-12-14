@@ -1,0 +1,32 @@
+---
+title: self:get_interior
+description: Retrieves the interior of the character body
+badge: shared
+---
+
+### Syntax
+
+```lua
+local result = self:get_interior()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `int` | result | Current interior id |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the interior of a character body"
+local entity = physics.character.create()
+
+core.engine.print("info", "Character body interior:", entity:get_interior())
+```
