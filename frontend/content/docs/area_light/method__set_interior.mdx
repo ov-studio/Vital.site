@@ -18,7 +18,7 @@ local status = self:set_interior(
   - **Rendering** — the client only shows entities that match the interior of its active camera.
   - **Hierarchy** — the interior applies to the entity and all of its children.
   - **Attached** — a parented entity follows its parent's interior, so setting its own raises an error.
-  - **With dimensions** — an entity is only shown when both its dimension and its interior match the active camera, see [`self:set_dimension`](/docs/area_light/method/set_dimension). Interior `0` is the default.
+  - **With dimensions** — an entity is only shown when its dimension and interior both match.
 </Callout>
 
 ### Parameters

@@ -19,7 +19,7 @@ local status = self:set_interior(
   - **Physics** — bodies and areas only collide with, trigger, and get hit by queries of the same interior.
   - **Hierarchy** — the interior applies to the entity and all of its children.
   - **Attached** — a parented entity follows its parent's interior, so setting its own raises an error.
-  - **With dimensions** — an entity only sees and touches entities that match both its dimension and its interior, see [`self:set_dimension`](/docs/animatable_body/method/set_dimension). Interior `0` is the default.
+  - **With dimensions** — entities only see and touch others in the same dimension and interior.
 </Callout>
 
 <Callout type="warn">
