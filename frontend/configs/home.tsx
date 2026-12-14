@@ -58,10 +58,10 @@ export const Features = [
   },
   {
     label: 'Physics',
-    desc:  'Full Godot physics surface from Lua — rigid, static, character, animatable and vehicle bodies, raycasts, shapecasts, collision queries, trigger areas, up to 65,535 isolated virtual dimensions, and collision and wheel debug visualizers.',
+    desc:  'Full Godot physics surface from Lua — rigid, static, character, animatable and vehicle bodies, raycasts, shapecasts, collision queries, trigger areas, up to 65,535 isolated virtual dimensions with up to 65,535 interiors each, and collision and wheel debug visualizers.',
     showcase: {
       title: 'Physics',
-      desc:  'Rigid, character and vehicle bodies across isolated dimensions.',
+      desc:  'Rigid, character and vehicle bodies across isolated dimensions and interiors.',
       image: '/showcase/features/physics.png'
     }
   },
