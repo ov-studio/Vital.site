@@ -55,8 +55,8 @@ All fields are optional and fall back to their defaults if not specified.
 | `table` | exclude | `{}` | Shared | Array of entities to ignore<br/>Only physics bodies and areas are accepted, any other value is skipped |
 | `bool` | collide_bodies | `true` | Shared | • When `true` - physics bodies are tested<br/>• When `false` - physics bodies are ignored |
 | `bool` | collide_areas | `false` | Shared | • When `true` - areas are tested<br/>• When `false` - areas are ignored |
-| `int` | dimension | `0` | Shared | Dimension whose physics world is queried, from `0` to `65535`<br/>• Anything outside this range raises an error<br/>• A dimension with nothing in it simply finds nothing |
-| `int` | interior | `0` | Shared | Interior whose physics world is queried, from `0` to `65535`<br/>• Anything outside this range raises an error<br/>• Only entities that match both `dimension` and `interior` can be reached<br/>• An interior with nothing in it simply finds nothing |
+| `int` | dimension | `0` | Shared | Dimension whose physics world is queried, from `0` to `65535`<br/>• Anything outside this range raises an error<br/>• Only entities in the same interior are reached<br/>• A dimension with nothing in it simply finds nothing |
+| `int` | interior | `0` | Shared | Interior whose physics world is queried, from `0` to `65535`<br/>• Anything outside this range raises an error<br/>• Only entities in the same dimension are reached<br/>• An interior with nothing in it simply finds nothing |
 
 ---
 
