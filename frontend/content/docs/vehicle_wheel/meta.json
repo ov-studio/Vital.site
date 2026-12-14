@@ -35,6 +35,7 @@
         "method__get_global_rotation",
         "method__get_quaternion",
         "method__get_dimension",
+        "method__get_interior",
         "method__get_parent",
         "method__get_radius",
         "method__get_suspension_rest_length",
