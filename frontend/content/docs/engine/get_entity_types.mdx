@@ -28,7 +28,7 @@ local result = core.engine.get_entity_types()
 | Category | Availability | Streamable | Dimension | Notes |
 |----------|-------------|-----------|-----------|-------|
 | `core.model` | `client` \| `server` | ✓ | ✓ | Frustum-culled |
-| `core.camera` | `client` | — | ✓ | Selects the dimension it renders |
+| `core.camera` | `client` | — | ✓ | Selects the dimension and interior it renders |
 | `core.webview` | `client` | — | — | |
 | `core.font` | `client` | — | — | |
 | `core.image` | `client` | — | — | |
@@ -54,9 +54,9 @@ local result = core.engine.get_entity_types()
 | `physics.character` | `client` \| `server` | ✓ | ✓ | Frustum-culled |
 | `physics.animatable` | `client` \| `server` | ✓ | ✓ | Frustum-culled |
 | `physics.vehicle` | `client` \| `server` | ✓ | ✓ | Frustum-culled |
-| `physics.vehicle_wheel` | `client` \| `server` | ✓ | ✓ | Frustum-culled, follows its parent's dimension |
+| `physics.vehicle_wheel` | `client` \| `server` | ✓ | ✓ | Frustum-culled, follows its parent's dimension and interior |
 | `physics.area` | `client` \| `server` | — | ✓ | |
-| `physics.collision_shape` | `client` \| `server` | ✓ | ✓ | Frustum-culled, follows its parent's dimension |
+| `physics.collision_shape` | `client` \| `server` | ✓ | ✓ | Frustum-culled, follows its parent's dimension and interior |
 
 ---
 
