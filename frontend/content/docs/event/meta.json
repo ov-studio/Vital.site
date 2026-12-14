@@ -29,6 +29,7 @@
         "signal__anticheat_component",
         "signal__anticheat_blendshape",
         "signal__anticheat_dimension",
+        "signal__anticheat_interior",
         "signal__entity_create",
         "signal__entity_destroy",
         "signal__area_enter",
