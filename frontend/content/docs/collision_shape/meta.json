@@ -33,6 +33,7 @@
         "method__get_global_rotation",
         "method__get_quaternion",
         "method__get_dimension",
+        "method__get_interior",
         "method__get_parent",
 
         "---⁝⁝Setter---",
