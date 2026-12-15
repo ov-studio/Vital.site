@@ -35,7 +35,6 @@
   opacity: 1;
 }
 
-/* Inside modal body — full width of content column, space below before sections */
 .ui-modal-body > .ui-alert {
   width: 100%;
   box-sizing: border-box;
