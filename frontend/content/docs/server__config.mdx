@@ -213,6 +213,8 @@ sync:
   - **LAN / relay-only** — `buffer_delay_max: 0.10`, `jitter_margin: 1.0` for the tightest possible latency.
   - **Mixed or global** — leave defaults (`0.30` / `1.5`), which handle typical internet jitter comfortably.
   - **Lossy / satellite links** — raise `buffer_delay_max` to `0.50`+ and `jitter_margin` to `2.0`–`3.0`.
+  - **Crowded servers** — lower `interest_radius` so players only receive nearby movement.
+  - **Free cameras / long views** — raise `interest_radius` or set it to `0`, far entities update only about once a second.
   - **Large open worlds** — raise `snap_threshold` so fast-moving entities don't teleport on authority transfer.
 </Callout>
 
