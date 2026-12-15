@@ -219,6 +219,7 @@ sync:
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `rate` | `integer` | tracks `physics_tick_rate` | Entity transform broadcast rate in Hz (1–128). Capped to `physics_tick_rate` |
+| `interest_radius` | `float` | `500` | Distance in world units within which a peer receives full-rate transforms (0–100000). `0` disables range filtering |
 | `buffer_delay_max` | `float` | `0.30` | Adaptive jitter buffer ceiling in seconds (0.05–1.0) |
 | `jitter_margin` | `float` | `1.5` | Stddev multiplier for adaptive buffer growth (0.5–5.0) |
 | `snap_threshold` | `float` | `5.0` | Distance in world units beyond which the client teleports instead of interpolating (0.5–100.0) |
