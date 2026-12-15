@@ -218,6 +218,16 @@ sync:
   - **Large open worlds** — raise `snap_threshold` so fast-moving entities don't teleport on authority transfer.
 </Callout>
 
+<Callout type="info">
+  **Range filtering limits who receives movement.**
+
+  - **Measured per peer** — distance is taken from the entities a peer syncs, within the same dimension and interior.
+  - **Far entities** — outside the radius they still update about once a second, every 5 seconds while still.
+  - **No synced entity** — a peer that syncs nothing yet receives everything.
+  - **Transforms only** — animations, dimension and interior changes and the join state are still sent to every peer.
+  - **Disabling** — set `interest_radius: 0` to turn range filtering off.
+</Callout>
+
 | Key | Type | Default | Description |
 |---|---|---|---|
 | `rate` | `integer` | tracks `physics_tick_rate` | Entity transform broadcast rate in Hz (1–128). Capped to `physics_tick_rate` |
