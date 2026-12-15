@@ -196,11 +196,12 @@ http:
 
 #### Sync
 
-Controls entity interpolation behaviour on connected clients. All values are transmitted to clients on connect — no client recompile needed.
+Controls how entity movement is distributed to connected clients and how smoothly it is drawn on them. All values are transmitted to clients on connect — no client recompile needed.
 
 ```yaml
 sync:
   #rate: 60
+  interest_radius: 500
   buffer_delay_max: 0.30
   jitter_margin: 1.5
   snap_threshold: 5.0
