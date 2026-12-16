@@ -1096,7 +1096,7 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Server] Signal: "peer:resource:start"',      status: 'completed' },
           { label: '[Server] Signal: "peer:join"',                status: 'completed' },
           { label: '[Server] Signal: "peer:leave"',               status: 'completed' },
-          { label: '[Client] Signal: "peer:nickname:change"',     status: 'completed' },
+          { label: '[Client] Signal: "peer:nickname_change"',     status: 'completed' },
           { label: '[Server] Signal: "anticheat:sync"',           status: 'completed' },
           { label: '[Server] Signal: "anticheat:animation"',      status: 'completed' },
           { label: '[Server] Signal: "anticheat:component"',      status: 'completed' },
