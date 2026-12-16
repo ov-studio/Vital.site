@@ -1,5 +1,5 @@
 ---
-title: peer:nickname:change
+title: peer:nickname_change
 description: Fired when the player nickname is changed
 badge: client
 ---
@@ -7,7 +7,7 @@ badge: client
 ### Signal
 
 ```lua
-"peer:nickname:change"
+"peer:nickname_change"
 ```
 
 <Callout type="info">
@@ -30,7 +30,7 @@ badge: client
 ### Example
 
 ```lua lineNumbers title="React to a nickname change"
-util.event.on("peer:nickname:change", function(old_name, new_name)
+util.event.on("peer:nickname_change", function(old_name, new_name)
     core.engine.print("info", "Nickname changed:", old_name, "->", new_name)
 end)
 ```
@@ -38,7 +38,7 @@ end)
 ```lua lineNumbers title="Keep a cached name up to date"
 local player_name = core.engine.get_nickname()
 
-util.event.on("peer:nickname:change", function(_, new_name)
+util.event.on("peer:nickname_change", function(_, new_name)
     player_name = new_name
 end)
 ```
