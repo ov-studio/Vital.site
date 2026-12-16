@@ -22,23 +22,23 @@ badge: client
 
 | Type | Name | Description |
 |------|------|-------------|
-| `string` | old_name | Username before the change |
-| `string` | new_name | Username after the change |
+| `string` | previous | Username before the change |
+| `string` | current | Username after the change |
 
 ---
 
 ### Example
 
 ```lua lineNumbers title="React to a nickname change"
-util.event.on("peer:nickname_change", function(old_name, new_name)
-    core.engine.print("info", "Nickname changed:", old_name, "->", new_name)
+util.event.on("peer:nickname_change", function(previous, current)
+    core.engine.print("info", "Nickname changed:", previous, "->", current)
 end)
 ```
 
 ```lua lineNumbers title="Keep a cached name up to date"
 local player_name = core.engine.get_nickname()
 
-util.event.on("peer:nickname_change", function(_, new_name)
-    player_name = new_name
+util.event.on("peer:nickname_change", function(_, current)
+    player_name = current
 end)
 ```
