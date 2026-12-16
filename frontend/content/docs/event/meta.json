@@ -32,6 +32,8 @@
         "signal__anticheat_interior",
         "signal__entity_create",
         "signal__entity_destroy",
+        "signal__entity_dimension_change",
+        "signal__entity_interior_change",
         "signal__area_enter",
         "signal__area_leave",
         "signal__area_shape_enter",

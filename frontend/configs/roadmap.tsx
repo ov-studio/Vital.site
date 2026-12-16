@@ -1105,6 +1105,8 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Server] Signal: "anticheat:interior"',       status: 'completed' },
           { label: '[Shared] Signal: "entity:create"',            status: 'completed' },
           { label: '[Shared] Signal: "entity:destroy"',           status: 'completed' },
+          { label: '[Shared] Signal: "entity:dimension_change"',  status: 'completed' },
+          { label: '[Shared] Signal: "entity:interior_change"',   status: 'completed' },
           { label: '[Shared] Signal: "area:enter"',               status: 'completed' },
           { label: '[Shared] Signal: "area:leave"',               status: 'completed' },
           { label: '[Shared] Signal: "area:shape_enter"',         status: 'completed' },

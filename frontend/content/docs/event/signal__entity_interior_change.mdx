@@ -1,0 +1,39 @@
+---
+title: entity:interior_change
+description: Fired when the interior of an entity changes
+badge: shared
+---
+
+### Signal
+
+```lua
+"entity:interior_change"
+```
+
+<Callout type="info">
+  **Fires for every entity that has an interior, on both the server and the client.**
+
+  - **Trigger** — fired right after the new interior is applied, whether it was set by a script, replicated from the server or inherited from a parent.
+  - **No change, no signal** — setting the same interior again does not fire it.
+  - **Children** — entities that follow their parent's interior fire the signal too when the parent changes.
+  - **Both axes** — if the dimension and the interior change together, `entity:dimension_change` fires first, then `entity:interior_change`.
+  - **Supported entities** — every entity with [`self:get_interior`](/docs/model/method/get_interior), for example model, camera, area, physics bodies, lights, audio_3d and particles.
+</Callout>
+
+### Arguments
+
+| Type | Name | Description |
+|------|------|-------------|
+| `entity` | entity | The entity whose interior changed |
+| `int` | previous | The interior before the change, `0` if the entity had none |
+| `int` | current | The interior after the change |
+
+---
+
+### Example
+
+```lua lineNumbers title="Log every interior change"
+util.event.on("entity:interior_change", function(entity, previous, current)
+    core.engine.print("info", "Entity interior changed:", entity:get_type(), previous, "->", current)
+end)
+```
