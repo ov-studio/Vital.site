@@ -13,11 +13,11 @@ badge: shared
 <Callout type="info">
   **Fires for every entity that has an interior, on both the server and the client.**
 
-  - **Trigger** — fired right after the new interior is applied, whether it was set by a script, replicated from the server or inherited from a parent.
+  - **Trigger** — fired after the new interior is applied, by a script, replication or a parent.
   - **No change, no signal** — setting the same interior again does not fire it.
-  - **Children** — entities that follow their parent's interior fire the signal too when the parent changes.
-  - **Both axes** — if the dimension and the interior change together, `entity:dimension_change` fires first, then `entity:interior_change`.
-  - **Supported entities** — every entity with [`self:get_interior`](/docs/model/method/get_interior), for example model, camera, area, physics bodies, lights, audio_3d and particles.
+  - **Children** — entities that follow their parent's interior fire too when the parent changes.
+  - **Order** — `entity:interior_change` fires after `entity:dimension_change` when both change.
+  - **Supported** — every entity with [`self:get_interior`](/docs/model/method/get_interior).
 </Callout>
 
 ### Arguments
