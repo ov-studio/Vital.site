@@ -1,0 +1,40 @@
+---
+title: gfx.antialiasing.set_use_debanding
+description: Sets whether viewport debanding is enabled
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.antialiasing.set_use_debanding(
+    state
+)
+```
+
+<Callout type="info">
+  **Debanding hides color steps in smooth gradients.**
+
+  - **Where** — skies, fog and dark gradients where 8-bit color shows visible bands.
+  - **How** — applies a small amount of noise dithering to the final image, at negligible cost.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines whether debanding is enabled:<br/>• When `true` - debanding is enabled<br/>• When `false` - debanding is disabled |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Enable debanding"
+gfx.antialiasing.set_use_debanding(true)
+```
