@@ -1,0 +1,21 @@
+---
+title: gfx.antialiasing.scaling_mode
+description: Enumeration of supported 3D scaling modes
+badge: client
+---
+
+### Values
+
+<Callout type="info">
+  **The scaling mode decides how the 3D scene is resampled to the window size.**
+
+  - **Scale** — it only matters when the render scale is not `1.0`, see [`gfx.antialiasing.set_scaling_3d_scale`](/docs/antialiasing/set_scaling_3d_scale).
+  - **Upscalers** — `FSR` and `FSR2` are meant for a scale below `1.0`, they restore detail lost by rendering fewer pixels.
+  - **Renderer** — `FSR2` requires the Forward+ renderer.
+</Callout>
+
+| Constant | Description |
+|----------|-------------|
+| `gfx.antialiasing.scaling_mode.BILINEAR` | Standard bilinear resampling. Works for supersampling above `1.0` and cheap downscaling below it |
+| `gfx.antialiasing.scaling_mode.FSR` | AMD FidelityFX Super Resolution 1.0 — spatial upscaler, cheap and sharper than bilinear |
+| `gfx.antialiasing.scaling_mode.FSR2` | AMD FidelityFX Super Resolution 2.2 — temporal upscaler with built-in antialiasing, best quality at low render scales |
