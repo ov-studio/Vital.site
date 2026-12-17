@@ -1648,14 +1648,24 @@ export const Roadmap: RoadmapSection[] = build([
         desc:  'Screen-space FXAA, temporal TAA, MSAA, and 3D supersampling control from Lua',
         icon:  <lucide.Blend {...config_site.info.lucide}/>,
         items: [
-          { label: '[Client] Enum: gfx.antialiasing.aa_mode',       status: 'completed' },
-          { label: '[Client] Enum: gfx.antialiasing.msaa_mode',     status: 'completed' },
-          { label: '[Client] API: gfx.antialiasing.get_mode',       status: 'completed' },
-          { label: '[Client] API: gfx.antialiasing.get_msaa_mode',  status: 'completed' },
-          { label: '[Client] API: gfx.antialiasing.get_scaling_3d_scale', status: 'completed' },
-          { label: '[Client] API: gfx.antialiasing.set_mode',       status: 'completed' },
-          { label: '[Client] API: gfx.antialiasing.set_msaa_mode',  status: 'completed' },
-          { label: '[Client] API: gfx.antialiasing.set_scaling_3d_scale', status: 'completed' }
+          { label: '[Client] Enum: gfx.antialiasing.aa_mode',                         status: 'completed' },
+          { label: '[Client] Enum: gfx.antialiasing.msaa_mode',                       status: 'completed' },
+          { label: '[Client] Enum: gfx.antialiasing.scaling_mode',                    status: 'completed' },
+          { label: '[Client] Enum: gfx.antialiasing.anisotropic_level',               status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.is_using_debanding',               status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.get_mode',                         status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.get_msaa_mode',                    status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.get_scaling_3d_mode',              status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.get_scaling_3d_scale',             status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.get_anisotropic_filtering_level',  status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.get_texture_mipmap_bias',          status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_mode',                         status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_msaa_mode',                    status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_scaling_3d_mode',              status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_scaling_3d_scale',             status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_anisotropic_filtering_level',  status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_texture_mipmap_bias',          status: 'completed' },
+          { label: '[Client] API: gfx.antialiasing.set_use_debanding',                status: 'completed' }
         ]
       },
       {
