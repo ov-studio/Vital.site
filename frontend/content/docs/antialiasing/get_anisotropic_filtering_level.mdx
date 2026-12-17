@@ -1,0 +1,30 @@
+---
+title: gfx.antialiasing.get_anisotropic_filtering_level
+description: Retrieves the currently active anisotropic filtering level
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.antialiasing.get_anisotropic_filtering_level()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`gfx.antialiasing.anisotropic_level`](/docs/antialiasing/enum/anisotropic_level) | result | Currently active anisotropic filtering level |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print current anisotropic filtering level"
+core.engine.print("info", "Anisotropic filtering level:", gfx.antialiasing.get_anisotropic_filtering_level())
+```
