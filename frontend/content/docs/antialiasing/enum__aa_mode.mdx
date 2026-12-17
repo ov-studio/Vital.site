@@ -11,6 +11,7 @@ badge: client
 
   - **Separate setting** — this is independent of MSAA, see [`gfx.antialiasing.msaa_mode`](/docs/antialiasing/enum/msaa_mode).
   - **Combined** — it can be combined with any of the modes below.
+  - **FSR2** — FSR2 antialiases on its own and is selected through [`gfx.antialiasing.scaling_mode`](/docs/antialiasing/enum/scaling_mode), not here.
 </Callout>
 
 | Constant | Description |
@@ -18,3 +19,4 @@ badge: client
 | `gfx.antialiasing.aa_mode.DISABLED` | No screen-space or temporal antialiasing is applied |
 | `gfx.antialiasing.aa_mode.FXAA` | Fast approximate antialiasing — cheap post-process, softens the image |
 | `gfx.antialiasing.aa_mode.TAA` | Temporal antialiasing — accumulates prior frames for sharper edges, can ghost on fast motion |
+| `gfx.antialiasing.aa_mode.SMAA` | Subpixel morphological antialiasing (SMAA 1x) — edge-detecting post-process, sharper than FXAA and free of temporal ghosting |
