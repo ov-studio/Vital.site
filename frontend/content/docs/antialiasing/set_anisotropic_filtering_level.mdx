@@ -1,0 +1,33 @@
+---
+title: gfx.antialiasing.set_anisotropic_filtering_level
+description: Sets the anisotropic filtering level applied to 3D textures
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.antialiasing.set_anisotropic_filtering_level(
+    level
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`gfx.antialiasing.anisotropic_level`](/docs/antialiasing/enum/anisotropic_level) | level | Anisotropic filtering level to apply |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Set anisotropic filtering to 8x"
+gfx.antialiasing.set_anisotropic_filtering_level(gfx.antialiasing.anisotropic_level.X8)
+```
