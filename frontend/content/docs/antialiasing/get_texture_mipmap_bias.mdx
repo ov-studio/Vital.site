@@ -1,0 +1,30 @@
+---
+title: gfx.antialiasing.get_texture_mipmap_bias
+description: Retrieves the current texture mipmap bias
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.antialiasing.get_texture_mipmap_bias()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | result | Current texture mipmap bias<br/>`0.0` means no bias is applied |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print current texture mipmap bias"
+core.engine.print("info", "Mipmap bias:", gfx.antialiasing.get_texture_mipmap_bias())
+```
