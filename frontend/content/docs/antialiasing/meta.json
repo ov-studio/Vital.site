@@ -5,16 +5,28 @@
         "---Enum---",
         "enum__aa_mode",
         "enum__msaa_mode",
+        "enum__scaling_mode",
+        "enum__anisotropic_level",
+
+        "---Checker---",
+        "is_using_debanding",
 
         "---Getter---",
         "get_mode",
         "get_msaa_mode",
+        "get_scaling_3d_mode",
         "get_scaling_3d_scale",
+        "get_anisotropic_filtering_level",
+        "get_texture_mipmap_bias",
 
         "---Setter---",
         "set_mode",
         "set_msaa_mode",
+        "set_scaling_3d_mode",
         "set_scaling_3d_scale",
+        "set_anisotropic_filtering_level",
+        "set_texture_mipmap_bias",
+        "set_use_debanding",
         "..."
     ]
 }
