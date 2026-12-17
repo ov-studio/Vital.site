@@ -1,0 +1,30 @@
+---
+title: gfx.antialiasing.is_using_debanding
+description: Retrieves whether viewport debanding is currently enabled
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.antialiasing.is_using_debanding()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if debanding is enabled, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Check if debanding is enabled"
+core.engine.print("info", "Debanding enabled:", gfx.antialiasing.is_using_debanding())
+```
