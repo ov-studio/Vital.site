@@ -1,0 +1,22 @@
+---
+title: gfx.antialiasing.anisotropic_level
+description: Enumeration of supported anisotropic filtering levels
+badge: client
+---
+
+### Values
+
+<Callout type="info">
+  **Anisotropic filtering sharpens textures viewed at steep angles.**
+
+  - **Where** — ground, roads and walls seen at a grazing angle stay crisp instead of blurring with distance.
+  - **Cost** — GPU cost grows with the level, the difference between `X8` and `X16` is rarely visible.
+</Callout>
+
+| Constant | Description |
+|----------|-------------|
+| `gfx.antialiasing.anisotropic_level.DISABLED` | Anisotropic filtering is disabled. Fastest setting |
+| `gfx.antialiasing.anisotropic_level.X2` | 2× anisotropic filtering. Low performance cost |
+| `gfx.antialiasing.anisotropic_level.X4` | 4× anisotropic filtering. Good compromise between performance and quality |
+| `gfx.antialiasing.anisotropic_level.X8` | 8× anisotropic filtering. High quality |
+| `gfx.antialiasing.anisotropic_level.X16` | 16× anisotropic filtering. Highest quality |
