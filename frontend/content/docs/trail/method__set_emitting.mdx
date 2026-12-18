@@ -1,0 +1,43 @@
+---
+title: self:set_emitting
+description: Sets whether the trail adds new points
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_emitting(
+    state
+)
+```
+
+<Callout type="info">
+  **Stopping lets the trail fade out.**
+
+  - **Stop** — no new points are added, the existing trail keeps fading until it is gone.
+  - **Start again** — the current trail is cleared and a new one begins.
+  - **Hidden or too far away** — the trail is stopped and cleared automatically, see the particle distance setting.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines the emission state:<br/>• When `true` - new points are added to the trail<br/>• When `false` - no new points are added, the existing trail fades out |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Let a trail fade out"
+local entity = particle.trail.create()
+
+entity:set_emitting(false)
+```
