@@ -5,6 +5,7 @@
         "---Enum---",
         "enum__quality",
         "enum__subdiv",
+        "enum__contact_length",
 
         "---Checker---",
         "is_directional_atlas_16bits",
