@@ -20,7 +20,7 @@
   bottom: 0;
   left: 0;
   width: 3px;
-  background: var(--b30);
+  background: var(--b20);
   opacity: 0;
   transition: opacity .15s;
 }
