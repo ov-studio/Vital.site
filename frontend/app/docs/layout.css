@@ -292,8 +292,8 @@ button[aria-label="Collapse Sidebar"] {
 /* ── Opened folder: highlighted header row ── */
 #nd-sidebar button[data-state="open"],
 #nd-sidebar-mobile button[data-state="open"] {
-  background: var(--b05) !important;
   color: var(--white);
+  background: var(--b05) !important;
   border-radius: 4px 4px 0 0 !important;
 }
 
