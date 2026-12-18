@@ -32,7 +32,7 @@
     background .6s ease;
 }
 .dcard.is-front { 
-  background: linear-gradient(var(--blue), var(--brand-neon-core)), var(--bg10);
+  background: var(--brand-neon-core);
   cursor: default;
 }
 .dcard.is-hidden { 
