@@ -1899,6 +1899,7 @@ export const Roadmap: RoadmapSection[] = build([
         icon:  <lucide.Contrast {...config_site.info.lucide}/>,
         items: [
           { label: '[Client] API: gfx.ssao.is_enabled',               status: 'completed' },
+          { label: '[Client] API: gfx.ssao.is_multi_bounce_enabled',  status: 'completed' },
           { label: '[Client] API: gfx.ssao.get_radius',               status: 'completed' },
           { label: '[Client] API: gfx.ssao.get_intensity',            status: 'completed' },
           { label: '[Client] API: gfx.ssao.get_power',                status: 'completed' },
@@ -1908,6 +1909,7 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Client] API: gfx.ssao.get_direct_light_affect',  status: 'completed' },
           { label: '[Client] API: gfx.ssao.get_channel_affect',       status: 'completed' },
           { label: '[Client] API: gfx.ssao.set_enabled',              status: 'completed' },
+          { label: '[Client] API: gfx.ssao.set_multi_bounce_enabled', status: 'completed' },
           { label: '[Client] API: gfx.ssao.set_radius',               status: 'completed' },
           { label: '[Client] API: gfx.ssao.set_intensity',            status: 'completed' },
           { label: '[Client] API: gfx.ssao.set_power',                status: 'completed' },
