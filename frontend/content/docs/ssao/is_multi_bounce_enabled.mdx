@@ -1,0 +1,30 @@
+---
+title: gfx.ssao.is_multi_bounce_enabled
+description: Retrieves whether multi-bounce ambient occlusion is enabled
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.ssao.is_multi_bounce_enabled()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if multi-bounce is enabled, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the ssao multi-bounce state"
+core.engine.print("info", "SSAO multi-bounce:", gfx.ssao.is_multi_bounce_enabled())
+```
