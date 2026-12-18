@@ -25,6 +25,7 @@
         "method__is_shadow_reverse_cull_face_enabled",
         "method__is_distance_fade_enabled",
         "method__is_blend_splits_enabled",
+        "method__is_contact_shadow_enabled",
         
         "---⁝⁝Getter---",
         "method__get_position",
@@ -65,6 +66,7 @@
         "method__get_shadow_split_1_offset",
         "method__get_shadow_split_2_offset",
         "method__get_shadow_split_3_offset",
+        "method__get_contact_shadow_blur",
         "method__get_sky_mode",
 
         "---⁝⁝Setter---",
@@ -110,6 +112,8 @@
         "method__set_shadow_split_1_offset",
         "method__set_shadow_split_2_offset",
         "method__set_shadow_split_3_offset",
+        "method__set_contact_shadow_enabled",
+        "method__set_contact_shadow_blur",
         "method__set_sky_mode",
         "method__reset_projector",
         
