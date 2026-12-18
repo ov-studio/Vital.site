@@ -1,0 +1,43 @@
+---
+title: self:set_min_section_length
+description: Sets the distance between trail sections
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_min_section_length(
+    length
+)
+```
+
+<Callout type="info">
+  **Smoothness against cost.**
+
+  - **Smaller values** — follow curves more closely but build more sections.
+  - **Larger values** — cheaper, but the trail looks more angular.
+  - **Minimum** — `length` must be at least `0.001`.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | length | Distance between trail sections in world units, at least `0.001` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Make a trail smoother"
+local entity = particle.trail.create()
+
+entity:set_min_section_length(0.01)
+```
