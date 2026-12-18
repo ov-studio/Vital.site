@@ -462,7 +462,7 @@ article#nd-page {
   padding: 0.12em 0.4em;
   border-radius: 4px;
   background: var(--b10);
-  color: var(--brand-neon-core);
+  color: var(--blue);
 }
 
 #nd-page pre,
