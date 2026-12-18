@@ -730,7 +730,7 @@ article#nd-page {
   #nd-sidebar-mobile .bg-fd-popover,
   #nd-sidebar-mobile .bg-fd-background,
   #nd-sidebar-mobile .bg-fd-card {
-    background: var(--bg12) !important;
+    background: linear-gradient(var(--b05), var(--b05)), var(--bg10) !important;
   }
 
   /* Dim layer — match ui/modal overlay (bg2 mix + blur 20px) */
