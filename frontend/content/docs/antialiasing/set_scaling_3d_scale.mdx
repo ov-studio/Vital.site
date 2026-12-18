@@ -18,6 +18,7 @@ local status = gfx.antialiasing.set_scaling_3d_scale(
   - **How it works** — the 3D scene, post-process shaders included, is rendered at `scale` times the window size.
   - **Above `1.0`** — antialiases shader-drawn output like depth-based outlines that MSAA and FXAA cannot smooth.
   - **Below `1.0`** — Renders fewer pixels and upscales the result, trading image quality for performance.
+  - **Upscaler** — chosen with [`gfx.antialiasing.set_scaling_3d_mode`](/docs/antialiasing/set_scaling_3d_mode).
   - **Cost** — GPU cost grows with the square of the scale, so `2.0` renders four times as many pixels.
 </Callout>
 
