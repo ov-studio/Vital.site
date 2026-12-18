@@ -8,7 +8,7 @@ const STORAGE_KEY  = 'vital.docs.sidebar-width';
 const MIN_WIDTH    = 240;
 const MAX_WIDTH    = 560;
 const HANDLE_WIDTH = 20;
-const EASE_MS      = 30;
+const EASE_MS      = 60;
 const HOVER_DELAY  = 500;
 
 function clampWidth(w: number) {
