@@ -364,7 +364,8 @@ button[aria-label="Collapse Sidebar"] {
   flex: 1 1 auto !important;
   width: auto !important;
   max-width: none !important;
-  line-height: 1.2 !important;
+  line-height: 2.2 !important;
+  color: var(--brand-neon-core) !important;
 }
 
 .docs-title-row .ui-badge {
