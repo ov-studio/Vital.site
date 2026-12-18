@@ -1,0 +1,32 @@
+---
+title: self:is_pin_uv
+description: Checks whether the texture is pinned to the world
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:is_pin_uv()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if texture coordinates are pinned, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Check whether the texture is pinned"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:is_pin_uv())
+```

@@ -1,0 +1,32 @@
+---
+title: self:is_emitting
+description: Checks whether the trail is adding new points
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:is_emitting()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if the trail is emitting, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Check whether a trail is emitting"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:is_emitting())
+```
