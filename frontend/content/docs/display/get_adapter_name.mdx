@@ -1,0 +1,30 @@
+---
+title: core.display.get_adapter_name
+description: Retrieves the name of the GPU used for rendering
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = core.display.get_adapter_name()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `string` | result | Name of the active GPU adapter |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the GPU name"
+core.engine.print("info", "GPU:", core.display.get_adapter_name())
+```
