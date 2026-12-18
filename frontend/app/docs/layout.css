@@ -294,7 +294,7 @@ button[aria-label="Collapse Sidebar"] {
 #nd-sidebar-mobile button[data-state="open"] {
   color: var(--brand-neon-core);
   font-weight: 600;
-  background: var(--b20) !important;
+  background: var(--b15) !important;
   border-radius: 4px 4px 0 0 !important;
 }
 
