@@ -1,0 +1,30 @@
+---
+title: gfx.shadow.get_contact_shadow_surface_thickness
+description: Retrieves the current surface thickness used by contact shadows
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.shadow.get_contact_shadow_surface_thickness()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | result | Current contact shadow surface thickness |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the contact shadow surface thickness"
+core.engine.print("info", "Contact shadow thickness:", gfx.shadow.get_contact_shadow_surface_thickness())
+```

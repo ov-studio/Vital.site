@@ -1,0 +1,33 @@
+---
+title: gfx.shadow.set_contact_shadow_surface_thickness
+description: Sets the surface thickness assumed by contact shadows
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.shadow.set_contact_shadow_surface_thickness(
+    value
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | value | Surface thickness to apply<br/>Default is `0.01` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Set the contact shadow surface thickness"
+gfx.shadow.set_contact_shadow_surface_thickness(0.02)
+```

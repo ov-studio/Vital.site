@@ -1,0 +1,46 @@
+---
+title: gfx.shadow.set_contact_shadow_enabled
+description: Toggles screen-space contact shadows
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.shadow.set_contact_shadow_enabled(
+    state
+)
+```
+
+<Callout type="info">
+  **Contact shadows add small-scale shadow detail near geometry.**
+
+  - **Lights** — only directional lights cast them, see [`self:set_contact_shadow_enabled`](/docs/directional_light/method__set_contact_shadow_enabled).
+  - **Cost** — it costs GPU time even when no light uses them, keep it off unless needed.
+  - **Renderer** — requires the Forward+ renderer.
+  - **Default** — disabled.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines contact shadows' state:<br/>• When `true` - contact shadows are enabled<br/>• When `false` - contact shadows are disabled |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Toggle contact shadows"
+-- Enable contact shadows
+gfx.shadow.set_contact_shadow_enabled(true)
+
+-- Disable contact shadows
+gfx.shadow.set_contact_shadow_enabled(false)
+```

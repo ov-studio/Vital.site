@@ -1,0 +1,33 @@
+---
+title: gfx.shadow.set_contact_shadow_length
+description: Sets the length of the contact shadow rays
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.shadow.set_contact_shadow_length(
+    length
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`gfx.shadow.contact_length`](/docs/shadow/enum/contact_length) | length | Contact shadow length to apply |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Use long contact shadows"
+gfx.shadow.set_contact_shadow_length(gfx.shadow.contact_length.LONG)
+```

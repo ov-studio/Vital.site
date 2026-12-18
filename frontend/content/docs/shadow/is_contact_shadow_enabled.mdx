@@ -1,0 +1,30 @@
+---
+title: gfx.shadow.is_contact_shadow_enabled
+description: Retrieves whether screen-space contact shadows are enabled
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.shadow.is_contact_shadow_enabled()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if contact shadows are enabled, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the contact shadow state"
+core.engine.print("info", "Contact shadows enabled:", gfx.shadow.is_contact_shadow_enabled())
+```

@@ -1,0 +1,20 @@
+---
+title: gfx.shadow.contact_length
+description: Enumeration of supported contact shadow lengths
+badge: client
+---
+
+### Values
+
+<Callout type="info">
+  **The length sets how far a contact shadow ray travels across the screen.**
+
+  - **Trade-off** — longer rays cast longer shadows from small objects but cost more GPU time.
+  - **Setting** — applied with [`gfx.shadow.set_contact_shadow_length`](/docs/shadow/set_contact_shadow_length).
+</Callout>
+
+| Constant | Description |
+|----------|-------------|
+| `gfx.shadow.contact_length.SHORT` | Short rays. Cheapest, only the finest contact detail |
+| `gfx.shadow.contact_length.MEDIUM` | Medium rays. Default setting |
+| `gfx.shadow.contact_length.LONG` | Long rays. Highest GPU cost |

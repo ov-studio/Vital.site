@@ -1,0 +1,30 @@
+---
+title: gfx.shadow.get_contact_shadow_length
+description: Retrieves the current contact shadow length
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.shadow.get_contact_shadow_length()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`gfx.shadow.contact_length`](/docs/shadow/enum/contact_length) | result | Current contact shadow length |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the contact shadow length"
+core.engine.print("info", "Contact shadow length:", gfx.shadow.get_contact_shadow_length())
+```
