@@ -210,6 +210,10 @@ button[aria-label="Collapse Sidebar"] {
 }
 
 /* ── Section folder labels — original selectors preserved ── */
+[class*="mb-1.5"][class*="inline-flex"][class*="first:mt-0"]:first-child {
+  margin-top: 15px !important;
+}
+
 [class*="mb-1.5"][class*="inline-flex"][class*="first:mt-0"] {
   font-family: var(--font-geist), sans-serif;
   font-size: 0.72rem;
