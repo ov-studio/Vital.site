@@ -1,0 +1,49 @@
+---
+title: self:set_material
+description: Sets the material the trail is drawn with
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_material(
+    material
+)
+```
+
+<Callout type="info">
+  **Textures keep the trail color and width.**
+
+  - **Image, SVG, rendertarget or path** — the texture is multiplied with the trail color, the fade and the width settings keep working.
+  - **Shader** — replaces the built-in material, so the shader decides how the trail is drawn, including blending (add, subtract, multiply) and billboarding. Use [`self:set_alignment`](/docs/trail/method/set_alignment) with `LOCAL` if the shader has no billboard code.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `string` \| `image` \| `svg` \| `rendertarget` \| `shader` | material | Material to apply:<br/>• `string` - file path to an image asset<br/>• `image` - pre-loaded image instance<br/>• `svg` - svg instance<br/>• `rendertarget` - rendertarget instance<br/>• `shader` - spatial shader instance |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Draw a trail with a texture"
+local entity = particle.trail.create()
+
+entity:set_material("assets/streak.png")
+```
+
+```lua lineNumbers title="Draw a trail with a shader"
+local entity = particle.trail.create()
+local shader = core.shader.create("assets/shaders/streak.glsl", core.shader.shader_mode.SPATIAL)
+
+entity:set_material(shader)
+```
