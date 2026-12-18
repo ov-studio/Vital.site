@@ -4,6 +4,8 @@
     "pages": [
         "---Getter---",
         "get_resolution",
+        "get_adapter_name",
+        "get_rendering_driver",
         "get_texture",
         "get_lod_threshold",
 
