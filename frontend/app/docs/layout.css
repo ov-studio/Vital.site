@@ -286,6 +286,15 @@ button[aria-label="Collapse Sidebar"] {
   margin-bottom: 0.6rem !important;
 }
 
+/* ── Active item: left bar, auto-centered on the folder guide line ── */
+#nd-sidebar a[data-active="true"]::before,
+#nd-sidebar-mobile a[data-active="true"]::before {
+  --active-bar-w: 2px;
+  width: var(--active-bar-w) !important;
+  border-radius: 1px;
+  transform: translateX(calc((1px - var(--active-bar-w)) / 2)) !important;
+}
+
 /* ── TOC ── */
 #nd-toc,
 [class*="border-fd-foreground"] a {
