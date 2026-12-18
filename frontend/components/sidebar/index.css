@@ -2,13 +2,13 @@
   position: fixed;
   top: var(--nav-h);
   bottom: 0;
-  left: -100px;                 /* real position is set from JS */
+  left: -100px;
   z-index: 30;
-  width: 8px;                   /* sits just OUTSIDE the sidebar edge: never covers its scrollbar */
+  width: 8px;
   cursor: col-resize;
   touch-action: none;
   outline: none;
-  pointer-events: none;         /* inert until hovered on the edge for 2s (.active) */
+  pointer-events: none;
 }
 
 .sidebar-resizer.active { pointer-events: auto }
@@ -19,9 +19,8 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--blue);
+  width: 3px;
+  background: var(--b30);
   opacity: 0;
   transition: opacity .15s;
 }
