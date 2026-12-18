@@ -203,20 +203,19 @@ export function SidebarResizer() {
   };
 
   return (
-    <div
-      ref={handle}
-      className="sidebar-resizer"
-      role="separator"
-      aria-orientation="vertical"
-      aria-label="Resize sidebar"
-      tabIndex={0}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onDoubleClick={reset}
-      onKeyDown={onKeyDown}
-    />
+    <>
+      {DEBUG_ZONE && (
+        <div
+          ref={zoneEl}
+          style={{
+            position: 'fixed', top: 'var(--nav-h)', bottom: 0, zIndex: 29,
+            left: -9999, width: HOVER_GAP_INSIDE + HANDLE_WIDTH,
+            background: 'rgba(255, 0, 0, 0.18)', pointerEvents: 'none',
+          }}
+        />
+      )}
+      <div
+        ref={handle}
   );
 }
 
