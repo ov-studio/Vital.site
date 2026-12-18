@@ -1,0 +1,36 @@
+---
+title: self:set_tiling_mode
+description: Sets how a texture is mapped along the trail
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_tiling_mode(
+    mode
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`particle.trail.tiling_mode`](/docs/trail/enum/tiling_mode) | mode | Tiling mode to apply |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Repeat a texture along the trail"
+local entity = particle.trail.create()
+
+entity:set_material("assets/stripe.png")
+entity:set_tiling_mode(particle.trail.tiling_mode.TILE)
+```
