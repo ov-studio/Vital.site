@@ -189,8 +189,7 @@
 .hero-type-text {
   padding: 5px 15px;
   margin: 0 -10px;
-  background: var(--bg12);
-  border: 2px solid var(--blue);
+  background: linear-gradient(var(--b40), var(--b40)), var(--bg10) !important;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
