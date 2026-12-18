@@ -4,6 +4,7 @@
     "pages": [
         "---Checker---",
         "is_enabled",
+        "is_multi_bounce_enabled",
 
         "---Getter---",
         "get_radius",
@@ -17,6 +18,7 @@
         
         "---Setter---",
         "set_enabled",
+        "set_multi_bounce_enabled",
         "set_radius",
         "set_intensity",
         "set_power",
