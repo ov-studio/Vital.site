@@ -2185,6 +2185,8 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Client] API: self:destroy',                                  status: 'completed' },
           { label: '[Client] API: self:is_visible',                               status: 'completed' },
           { label: '[Client] API: self:is_visible_in_tree',                       status: 'completed' },
+          { label: '[Client] API: self:is_emitting',                              status: 'completed' },
+          { label: '[Client] API: self:is_pin_uv',                                status: 'completed' },
           { label: '[Client] API: self:get_position',                             status: 'completed' },
           { label: '[Client] API: self:get_global_position',                      status: 'completed' },
           { label: '[Client] API: self:get_scale',                                status: 'completed' },
