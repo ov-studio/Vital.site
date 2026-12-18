@@ -1,0 +1,46 @@
+---
+title: gfx.ssao.set_multi_bounce_enabled
+description: Toggles multi-bounce ambient occlusion
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.ssao.set_multi_bounce_enabled(
+    state
+)
+```
+
+<Callout type="info">
+  **Multi-bounce lightens occlusion to mimic light bouncing between surfaces.**
+
+  - **Scope** — a renderer-wide setting, it also affects materials that use ambient occlusion maps.
+  - **GTAO** — not affected, see [`gfx.gtao.set_multi_bounce_enabled`](/docs/gtao/set_multi_bounce_enabled).
+  - **Renderer** — requires the Forward+ renderer.
+  - **Default** — disabled, restored when the session ends.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines multi-bounce's state:<br/>• When `true` - multi-bounce is enabled<br/>• When `false` - multi-bounce is disabled |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Toggle ssao multi-bounce"
+-- Enable multi-bounce
+gfx.ssao.set_multi_bounce_enabled(true)
+
+-- Disable multi-bounce
+gfx.ssao.set_multi_bounce_enabled(false)
+```
