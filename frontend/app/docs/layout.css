@@ -228,7 +228,7 @@ button[aria-label="Collapse Sidebar"] {
   letter-spacing: 0.04em;
   line-height: 0.6;
   text-transform: uppercase;
-  color: var(--brand-neon-mid) !important;
+  color: var(--blue) !important;
 }
 [class*="mb-1.5"][class*="inline-flex"]:not([class*="first:mt-0"]):first-of-type {
   margin-top: 15px !important;
@@ -422,7 +422,7 @@ article#nd-page {
   font-size: clamp(1.15rem, 1.8vw, 1.2rem);
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--brand-neon-mid);
+  color: var(--blue);
   line-height: 0.5;
 }
 
@@ -433,7 +433,7 @@ article#nd-page {
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 2;
-  color: var(--brand-neon-mid);
+  color: var(--blue);
   border-bottom: 1px solid var(--b10);
 }
 
@@ -443,7 +443,7 @@ article#nd-page {
   font-size: clamp(1.01rem, 1.46vw, 1.06rem);
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--brand-neon-mid)
+  color: var(--blue)
 }
 
 #nd-page .prose,
