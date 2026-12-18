@@ -1,0 +1,30 @@
+---
+title: gfx.gtao.is_multi_bounce_enabled
+description: Retrieves whether multi-bounce is enabled on the GTAO post-processing effect
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = gfx.gtao.is_multi_bounce_enabled()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if multi-bounce is enabled, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the gtao multi-bounce state"
+core.engine.print("info", "GTAO multi-bounce:", gfx.gtao.is_multi_bounce_enabled())
+```
