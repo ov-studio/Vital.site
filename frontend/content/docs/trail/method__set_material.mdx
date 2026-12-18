@@ -15,8 +15,9 @@ local status = self:set_material(
 <Callout type="info">
   **Textures keep the trail color and width.**
 
-  - **Image, SVG, rendertarget or path** — the texture is multiplied with the trail color, the fade and the width settings keep working.
-  - **Shader** — replaces the built-in material, so the shader decides how the trail is drawn, including blending (add, subtract, multiply) and billboarding. Use [`self:set_alignment`](/docs/trail/method/set_alignment) with `LOCAL` if the shader has no billboard code.
+  - **Texture** — an image, SVG, rendertarget or path is multiplied with the trail color.
+  - **Shader** — replaces the built-in material and handles its own blending.
+  - **Billboard** — add billboard code to the shader, or use `LOCAL` alignment.
 </Callout>
 
 ### Parameters
