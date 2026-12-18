@@ -1645,7 +1645,7 @@ export const Roadmap: RoadmapSection[] = build([
       },
       {
         label: 'Antialiasing',
-        desc:  'Screen-space FXAA, temporal TAA, MSAA, and 3D supersampling control from Lua',
+        desc:  'FXAA, SMAA, TAA, MSAA, FSR upscaling, anisotropic filtering, and debanding control from Lua',
         icon:  <lucide.Blend {...config_site.info.lucide}/>,
         items: [
           { label: '[Client] Enum: gfx.antialiasing.aa_mode',                         status: 'completed' },
