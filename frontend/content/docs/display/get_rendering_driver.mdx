@@ -1,0 +1,30 @@
+---
+title: core.display.get_rendering_driver
+description: Retrieves the name of the active rendering driver
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = core.display.get_rendering_driver()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `string` | result | Name of the active rendering driver, e.g. `vulkan`, `d3d12` or `metal` |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Print the rendering driver"
+core.engine.print("info", "Rendering driver:", core.display.get_rendering_driver())
+```
