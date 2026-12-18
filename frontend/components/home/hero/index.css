@@ -190,7 +190,7 @@
 .hero-type-text {
   padding: 5px 15px;
   margin: 0 -10px;
-  background: var(--brand-neon-core) !important;
+  background: var(--blue) !important;
   color: var(--bg);
   border: 3px solid #111111;
   box-shadow: 6px 6px 0px #111111;
