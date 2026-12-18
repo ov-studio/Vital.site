@@ -257,7 +257,7 @@ button[aria-label="Collapse Sidebar"] {
 #nd-sidebar-mobile a[data-active="true"],
 #nd-sidebar-mobile a[aria-current="page"] {
   color: var(--brand-neon-core);
-  background: var(--b15);
+  background: var(--b30);
   font-weight: 500;
 }
 
@@ -292,7 +292,7 @@ button[aria-label="Collapse Sidebar"] {
 /* ── Opened folder: highlighted header row (same bg as active link) ── */
 #nd-sidebar button[data-state="open"],
 #nd-sidebar-mobile button[data-state="open"] {
-  background: var(--b15) !important;
+  background: var(--b05) !important;
   color: var(--white);
 }
 
