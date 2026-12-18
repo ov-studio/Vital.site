@@ -281,6 +281,11 @@ button[aria-label="Collapse Sidebar"] {
   background: var(--b10);
 }
 
+#nd-sidebar div[data-state="open"][class*="before:w-px"],
+#nd-sidebar-mobile div[data-state="open"][class*="before:w-px"] {
+  margin-bottom: 0.6rem !important;
+}
+
 /* ── TOC ── */
 #nd-toc,
 [class*="border-fd-foreground"] a {
