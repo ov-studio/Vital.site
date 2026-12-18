@@ -1,0 +1,35 @@
+---
+title: self:set_pin_uv
+description: Sets whether the texture is pinned to the world
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_pin_uv(
+    state
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines how the texture is mapped:<br/>• When `true` - the texture is pinned to the world<br/>• When `false` - the texture moves with the trail |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Keep a texture from sliding"
+local entity = particle.trail.create()
+
+entity:set_pin_uv(true)
+```
