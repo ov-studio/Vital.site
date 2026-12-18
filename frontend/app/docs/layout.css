@@ -230,9 +230,6 @@ button[aria-label="Collapse Sidebar"] {
   text-transform: uppercase;
   color: var(--blue) !important;
 }
-[class*="mb-1.5"][class*="inline-flex"]:not([class*="first:mt-0"]):first-of-type {
-  margin-top: 15px !important;
-}
 
 /* ── Sidebar page links — readable, not forced uppercase ── */
 #nd-sidebar a,
