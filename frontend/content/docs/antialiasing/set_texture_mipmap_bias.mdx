@@ -1,0 +1,47 @@
+---
+title: gfx.antialiasing.set_texture_mipmap_bias
+description: Sets the bias applied when selecting texture mipmap levels
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.antialiasing.set_texture_mipmap_bias(
+    bias
+)
+```
+
+<Callout type="idea">
+  **Mipmap bias trades sharpness for stability.**
+
+  - **Negative** — selects a larger mipmap, sharper textures that can shimmer.
+  - **Positive** — selects a smaller mipmap, softer textures with less bandwidth.
+  - **Upscalers** — with `FSR`/`FSR2`, a bias near `log2(scale)` recovers the lost detail.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | bias | Texture mipmap bias to apply<br/>`0.0` applies no bias |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Sharpen textures for a 50% render scale"
+gfx.antialiasing.set_scaling_3d_mode(gfx.antialiasing.scaling_mode.FSR2)
+gfx.antialiasing.set_scaling_3d_scale(0.5)
+gfx.antialiasing.set_texture_mipmap_bias(-1.0)
+```
+
+```lua lineNumbers title="Remove the bias"
+gfx.antialiasing.set_texture_mipmap_bias(0.0)
+```

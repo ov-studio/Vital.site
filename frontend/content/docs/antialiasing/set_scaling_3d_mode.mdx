@@ -1,0 +1,47 @@
+---
+title: gfx.antialiasing.set_scaling_3d_mode
+description: Sets the 3D scaling mode used to resample the scene to the window size
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.antialiasing.set_scaling_3d_mode(
+    mode
+)
+```
+
+<Callout type="idea">
+  **Pair an upscaler with a render scale below `1.0`.**
+
+  - **How it works** — renders at `scale` times the window size, then `FSR`/`FSR2` upscales it back.
+  - **Scale** — set it with [`gfx.antialiasing.set_scaling_3d_scale`](/docs/antialiasing/set_scaling_3d_scale), try `0.67`.
+  - **FSR2** — has built-in temporal antialiasing and requires the Forward+ renderer.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`gfx.antialiasing.scaling_mode`](/docs/antialiasing/enum/scaling_mode) | mode | 3D scaling mode to apply |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Enable FSR2 at 67% render scale"
+gfx.antialiasing.set_scaling_3d_mode(gfx.antialiasing.scaling_mode.FSR2)
+gfx.antialiasing.set_scaling_3d_scale(0.67)
+```
+
+```lua lineNumbers title="Restore default bilinear scaling"
+gfx.antialiasing.set_scaling_3d_mode(gfx.antialiasing.scaling_mode.BILINEAR)
+gfx.antialiasing.set_scaling_3d_scale(1.0)
+```
