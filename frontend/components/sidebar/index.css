@@ -2,29 +2,31 @@
   position: fixed;
   top: var(--nav-h);
   bottom: 0;
+  left: -100px;                 /* real position is set from JS */
   z-index: 30;
-  width: 10px;
-  margin-left: -5px;
+  width: 8px;                   /* sits just OUTSIDE the sidebar edge: never covers its scrollbar */
   cursor: col-resize;
   touch-action: none;
   outline: none;
+  pointer-events: none;         /* inert until hovered on the edge for 2s (.active) */
 }
+
+.sidebar-resizer.active { pointer-events: auto }
 
 .sidebar-resizer::after {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 50%;
+  left: 0;
   width: 2px;
-  margin-left: -1px;
   border-radius: 1px;
   background: var(--blue);
   opacity: 0;
   transition: opacity .15s;
 }
 
-.sidebar-resizer:hover::after,
+.sidebar-resizer.active::after,
 .sidebar-resizer:focus-visible::after,
 html[data-sidebar-dragging] .sidebar-resizer::after { opacity: .7 }
 body:has(#nd-sidebar[data-collapsed="true"]) .sidebar-resizer { display: none }
@@ -35,7 +37,10 @@ html[data-sidebar-dragging] * {
 }
 html[data-sidebar-dragging] #nd-sidebar,
 html[data-sidebar-dragging] #nd-sidebar *,
-html[data-sidebar-dragging] #nd-notebook-layout {
+html[data-sidebar-dragging] #nd-notebook-layout,
+html[data-sidebar-animating] #nd-sidebar,
+html[data-sidebar-animating] #nd-sidebar *,
+html[data-sidebar-animating] #nd-notebook-layout {
   transition: none !important;
 }
 
