@@ -39,8 +39,9 @@
 }
 
 .hero-slide.is-active {
-  opacity: 1;
+  opacity: 0.5;
   transform: scale(1);
+  filter: contrast(100%) saturate(400%) brightness(90%);
 }
 
 .hero-slideshow-overlay {
