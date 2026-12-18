@@ -1,0 +1,43 @@
+---
+title: self:set_max_length
+description: Sets the maximum length of the trail
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_max_length(
+    length
+)
+```
+
+<Callout type="info">
+  **Only applies in `MAX_LENGTH` mode.**
+
+  - **Switching** — set it with [`self:set_limit_mode`](/docs/trail/method/set_limit_mode), otherwise the trail is limited by its lifetime.
+  - **Minimum** — `length` must be at least `0`.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | length | Maximum trail length in world units, at least `0` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Set the maximum length"
+local entity = particle.trail.create()
+
+entity:set_limit_mode(particle.trail.limit_mode.MAX_LENGTH)
+entity:set_max_length(5)
+```
