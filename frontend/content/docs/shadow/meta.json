@@ -10,6 +10,7 @@
         "---Checker---",
         "is_directional_atlas_16bits",
         "is_positional_atlas_16bits",
+        "is_contact_shadow_enabled",
 
         "---Getter---",
         "get_directional_atlas_size",
@@ -18,6 +19,8 @@
         "get_positional_atlas_quadrant_subdiv",
         "get_positional_filter_quality",
         "get_canvas_texture_size",
+        "get_contact_shadow_length",
+        "get_contact_shadow_surface_thickness",
 
         "---Setter---",
         "set_directional_atlas_size",
@@ -26,6 +29,9 @@
         "set_positional_atlas_quadrant_subdiv",
         "set_positional_filter_quality",
         "set_canvas_texture_size",
+        "set_contact_shadow_enabled",
+        "set_contact_shadow_length",
+        "set_contact_shadow_surface_thickness",
         "reset_shadow",
         "..."
     ]
