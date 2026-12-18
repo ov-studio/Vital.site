@@ -7,9 +7,9 @@ import './index.css';
 const STORAGE_KEY  = 'vital.docs.sidebar-width';
 const MIN_WIDTH    = 240;
 const MAX_WIDTH    = 560;
-const HANDLE_WIDTH = 8;
-const EASE_MS      = 60;
-const HOVER_DELAY  = 750;
+const HANDLE_WIDTH = 20;
+const EASE_MS      = 30;
+const HOVER_DELAY  = 500;
 
 function clampWidth(w: number) {
   const max = Math.min(MAX_WIDTH, Math.floor(window.innerWidth * 0.5));
