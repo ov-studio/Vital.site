@@ -1,0 +1,32 @@
+---
+title: self:get_contact_shadow_blur
+description: Retrieves the contact shadow blur amount of the directional light
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_contact_shadow_blur()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | result | Current contact shadow blur amount |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get contact shadow blur of a directional light"
+local entity = light.directional.create()
+
+core.engine.print("info", "Contact Shadow Blur:", entity:get_contact_shadow_blur())
+```

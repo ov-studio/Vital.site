@@ -1,0 +1,35 @@
+---
+title: self:set_contact_shadow_blur
+description: Sets the contact shadow blur amount of the directional light
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_contact_shadow_blur(
+    blur
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | blur | Contact shadow blur amount to apply<br/>Default is `1.0` |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Soften contact shadows on a directional light"
+local entity = light.directional.create()
+
+entity:set_contact_shadow_blur(2.0)
+```

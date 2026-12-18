@@ -1,0 +1,43 @@
+---
+title: self:set_contact_shadow_enabled
+description: Sets whether the directional light casts contact shadows
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_contact_shadow_enabled(
+    state
+)
+```
+
+<Callout type="info">
+  **Contact shadows also need the global switch.**
+
+  - **Global** — enable [`gfx.shadow.set_contact_shadow_enabled`](/docs/shadow/set_contact_shadow_enabled) first.
+  - **Default** — enabled on every directional light.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines whether contact shadows are enabled:<br/>• When `true` - contact shadows are enabled<br/>• When `false` - contact shadows are disabled |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Enable contact shadows on a directional light"
+local entity = light.directional.create()
+
+gfx.shadow.set_contact_shadow_enabled(true)
+entity:set_contact_shadow_enabled(true)
+```

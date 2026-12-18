@@ -1,0 +1,32 @@
+---
+title: self:is_contact_shadow_enabled
+description: Checks whether the directional light casts contact shadows
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:is_contact_shadow_enabled()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | result | `true` if contact shadows are enabled, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Check contact shadows on a directional light"
+local entity = light.directional.create()
+
+core.engine.print("info", "Contact Shadows Enabled:", entity:is_contact_shadow_enabled())
+```
