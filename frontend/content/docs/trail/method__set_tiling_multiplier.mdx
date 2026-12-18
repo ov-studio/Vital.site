@@ -1,0 +1,43 @@
+---
+title: self:set_tiling_multiplier
+description: Sets how often a texture repeats along the trail
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_tiling_multiplier(
+    multiplier
+)
+```
+
+<Callout type="info">
+  **Only applies in `TILE` mode.**
+
+  - **Switching** — set it with [`self:set_tiling_mode`](/docs/trail/method/set_tiling_mode), otherwise the texture is stretched once over the trail.
+  - **Higher values** — the texture repeats more often along the trail.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | multiplier | Tiling multiplier, higher values repeat the texture more often |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Repeat a texture more often"
+local entity = particle.trail.create()
+
+entity:set_tiling_mode(particle.trail.tiling_mode.TILE)
+entity:set_tiling_multiplier(4)
+```
