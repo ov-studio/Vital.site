@@ -1,0 +1,45 @@
+---
+title: gfx.gtao.set_multi_bounce_enabled
+description: Toggles multi-bounce on the GTAO post-processing effect
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = gfx.gtao.set_multi_bounce_enabled(
+    state
+)
+```
+
+<Callout type="info">
+  **Multi-bounce lightens occlusion to mimic light bouncing between surfaces.**
+
+  - **Albedo** — the surface albedo is unavailable to GTAO, so a mid-gray value is assumed.
+  - **SSAO** — configured separately, see [`gfx.ssao.set_multi_bounce_enabled`](/docs/ssao/set_multi_bounce_enabled).
+  - **Default** — disabled.
+</Callout>
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | state | Determines multi-bounce's state:<br/>• When `true` - multi-bounce is enabled<br/>• When `false` - multi-bounce is disabled |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Toggle gtao multi-bounce"
+-- Enable multi-bounce
+gfx.gtao.set_multi_bounce_enabled(true)
+
+-- Disable multi-bounce
+gfx.gtao.set_multi_bounce_enabled(false)
+```
