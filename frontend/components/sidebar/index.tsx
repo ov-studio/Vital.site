@@ -4,12 +4,14 @@ import * as react         from 'react';
 import * as lucide        from 'lucide-react';
 import './index.css';
 
-const STORAGE_KEY  = 'vital.docs.sidebar-width';
-const MIN_WIDTH    = 240;
-const MAX_WIDTH    = 560;
-const HANDLE_WIDTH = 20;
-const EASE_MS      = 60;
-const HOVER_DELAY  = 500;
+const STORAGE_KEY      = 'vital.docs.sidebar-width';
+const MIN_WIDTH        = 240;
+const MAX_WIDTH        = 560;
+const HANDLE_WIDTH     = 10;
+const HOVER_GAP_INSIDE = 10;
+const EASE_MS          = 60;
+const HOVER_DELAY      = 1000;
+const DEBUG_ZONE       = false;
 
 function clampWidth(w: number) {
   const max = Math.min(MAX_WIDTH, Math.floor(window.innerWidth * 0.5));
@@ -28,6 +30,7 @@ function getAside() {
 
 export function SidebarResizer() {
   const handle    = react.useRef<HTMLDivElement>(null);
+  const zoneEl    = react.useRef<HTMLDivElement>(null);
   const edge      = react.useRef(0);
   const dragging  = react.useRef(false);
   const asideLeft = react.useRef(0);
@@ -41,16 +44,24 @@ export function SidebarResizer() {
     try { localStorage.setItem(STORAGE_KEY, String(Math.round(w))); } catch {}
   };
 
-  const syncHandle = () => {
-    if (handle.current) handle.current.style.left = `${asideLeft.current + cur.current}px`;
+  const moveTo = (px: number) => {
+    if (handle.current) handle.current.style.left = `${px}px`;
+    if (zoneEl.current) zoneEl.current.style.left = `${px - HOVER_GAP_INSIDE}px`;
   };
 
+  const syncHandle = () => moveTo(asideLeft.current + cur.current);
+
   const inZone = (x: number, y: number) => {
-    const h = handle.current;
-    if (!h || h.offsetWidth === 0) return false;
-    return y >= h.getBoundingClientRect().top
-        && x >= edge.current - 1
-        && x <= edge.current + HANDLE_WIDTH;
+    if (window.innerWidth < 768) return false;
+    const aside = getAside();
+    if (!aside || aside.getAttribute('data-collapsed') === 'true') return false;
+    const r = aside.getBoundingClientRect();
+    if (r.width === 0) return false;
+    edge.current = r.right;
+    const top = handle.current ? handle.current.getBoundingClientRect().top : 0;
+    return y >= top
+        && x >= r.right - HOVER_GAP_INSIDE
+        && x <= r.right + HANDLE_WIDTH;
   };
 
   const begin = () => {
@@ -74,7 +85,8 @@ export function SidebarResizer() {
       root.style.removeProperty('--sidebar-width');
       root.removeAttribute('data-sidebar-resized');
       try { localStorage.removeItem(STORAGE_KEY); } catch {}
-    } else {
+    } 
+    else {
       save(cur.current);
     }
   };
@@ -108,17 +120,15 @@ export function SidebarResizer() {
       if (saved) applyWidth(clampWidth(saved));
     } catch {}
 
-    const aside = getAside();
-    if (!aside) return;
-
     const place = () => {
+      const aside = getAside();
+      if (!aside) return;
       edge.current = aside.getBoundingClientRect().right;
-      if (handle.current && !dragging.current && !loop.current) {
-        handle.current.style.left = `${edge.current}px`;
-      }
+      if (!dragging.current && !loop.current) moveTo(edge.current);
     };
+    const aside = getAside();
     const ro = new ResizeObserver(place);
-    ro.observe(aside);
+    if (aside) ro.observe(aside);
     window.addEventListener('resize', place);
     place();
 
@@ -136,23 +146,25 @@ export function SidebarResizer() {
         return;
       }
       if (inside) {
+        place();
         if (timer === undefined) {
           timer = window.setTimeout(() => { timer = undefined; setActive(true); }, HOVER_DELAY);
         }
-      } else {
+      } 
+      else {
         clearTimer();
       }
     };
     const onLeaveWindow = () => { clearTimer(); if (!dragging.current) setActive(false); };
 
-    document.addEventListener('pointermove', onMove, { passive: true });
+    window.addEventListener('pointermove', onMove, { capture: true, passive: true });
     document.documentElement.addEventListener('pointerleave', onLeaveWindow);
 
     return () => {
       ro.disconnect();
       clearTimer();
       window.removeEventListener('resize', place);
-      document.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointermove', onMove, { capture: true });
       document.documentElement.removeEventListener('pointerleave', onLeaveWindow);
       cancelAnimationFrame(loop.current);
       document.documentElement.removeAttribute('data-sidebar-animating');
@@ -216,6 +228,20 @@ export function SidebarResizer() {
       )}
       <div
         ref={handle}
+        className="sidebar-resizer"
+        role="separator"
+        aria-orientation="vertical"
+        aria-label="Resize sidebar"
+        tabIndex={0}
+        style={{ width: HANDLE_WIDTH }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onDoubleClick={reset}
+        onKeyDown={onKeyDown}
+      />
+    </>
   );
 }
 
