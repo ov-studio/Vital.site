@@ -8,6 +8,7 @@
 
         "---Checker---",
         "is_enabled",
+        "is_multi_bounce_enabled",
         "is_half_res",
 
         "---Getter---",
@@ -26,6 +27,7 @@
         
         "---Setter---",
         "set_enabled",
+        "set_multi_bounce_enabled",
         "set_half_res",
         "set_quality",
         "set_denoise",
