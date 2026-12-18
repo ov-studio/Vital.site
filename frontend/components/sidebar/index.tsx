@@ -84,24 +84,20 @@ export function SidebarResizer() {
 
   const onKeyDown = (e: react.KeyboardEvent<HTMLDivElement>) => {
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    const aside = getAside();
-    if (!aside) return;
+    if (!begin()) return;
     e.preventDefault();
-    const step = e.key === 'ArrowRight' ? 16 : -16;
-    const w = clampWidth(aside.getBoundingClientRect().width + step);
-    applyWidth(w);
-    save(w);
+    target.current = clampWidth(cur.current + (e.key === 'ArrowRight' ? 16 : -16));
+    run();
   };
 
-  if (x === null) return null;
   return (
     <div
+      ref={handle}
       className="sidebar-resizer"
       role="separator"
       aria-orientation="vertical"
       aria-label="Resize sidebar"
       tabIndex={0}
-      style={{ left: x }}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
