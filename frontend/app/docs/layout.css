@@ -293,7 +293,7 @@ button[aria-label="Collapse Sidebar"] {
 #nd-sidebar button[data-state="open"],
 #nd-sidebar-mobile button[data-state="open"] {
   color: var(--white);
-  background: var(--b05) !important;
+  background: var(--b10) !important;
   border-radius: 4px 4px 0 0 !important;
 }
 
