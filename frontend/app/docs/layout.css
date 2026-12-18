@@ -285,7 +285,7 @@ button[aria-label="Collapse Sidebar"] {
 #nd-sidebar-mobile div[data-state="open"][class*="before:w-px"] {
   margin-bottom: 0.6rem !important;
   background: var(--b05) !important;
-  border-radius: 0 0 4px 4px !important; /* top joins the header seamlessly */
+  border-radius: 0 0 4px 4px !important;
   padding-block: 4px !important;
 }
 
