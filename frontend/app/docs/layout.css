@@ -285,15 +285,16 @@ button[aria-label="Collapse Sidebar"] {
 #nd-sidebar-mobile div[data-state="open"][class*="before:w-px"] {
   margin-bottom: 0.6rem !important;
   background: var(--b05) !important;
-  border-radius: 4px !important;
+  border-radius: 0 0 4px 4px !important; /* top joins the header seamlessly */
   padding-block: 4px !important;
 }
 
-/* ── Opened folder: highlighted header row (same bg as active link) ── */
+/* ── Opened folder: highlighted header row ── */
 #nd-sidebar button[data-state="open"],
 #nd-sidebar-mobile button[data-state="open"] {
   background: var(--b05) !important;
   color: var(--white);
+  border-radius: 4px 4px 0 0 !important;
 }
 
 /* ── Active item: left bar, auto-centered on the folder guide line ── */
