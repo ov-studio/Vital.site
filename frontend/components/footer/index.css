@@ -1,6 +1,6 @@
 footer {
   border-top: 1px solid var(--b05);
-  background: linear-gradient(var(--b05), var(--b05)), var(--bg10) !important;
+  background: linear-gradient(var(--b05), var(--b05)), var(--bg10);
   opacity: 0;
   animation: fade-in .55s .25s forwards;
 }
