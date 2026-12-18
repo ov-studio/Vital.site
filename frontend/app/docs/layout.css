@@ -28,9 +28,9 @@
   --color-fd-border: var(--b05);
   --color-fd-accent: var(--b10);
   --color-fd-accent-foreground: var(--white);
-  --color-fd-popover: var(--bg10);
+  --color-fd-popover: var(--bg12);
   --color-fd-popover-foreground: var(--white);
-  --color-fd-secondary: var(--bg10);
+  --color-fd-secondary: var(--bg12);
   --color-fd-secondary-foreground: var(--text-soft);
 }
 
@@ -61,7 +61,7 @@ header.sticky,
   height: var(--nav-h) !important;
   min-height: var(--nav-h) !important;
   max-height: var(--nav-h) !important;
-  display: block !important; /* avoid flex re-centering the inner wrapper */
+  display: block !important;
   background: linear-gradient(var(--b20), var(--b20)), var(--bg10);
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -557,6 +557,7 @@ article#nd-page {
 .prose figure.shiki > div:first-child {
   color: var(--text-soft);
   background: var(--bg12);
+  background: linear-gradient(var(--b20), var(--b20)), var(--bg10) !important;
 }
 
 #nd-page figure.shiki > div:first-child figcaption,
