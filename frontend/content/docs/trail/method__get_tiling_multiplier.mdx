@@ -1,0 +1,32 @@
+---
+title: self:get_tiling_multiplier
+description: Retrieves how often a texture repeats along the trail
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_tiling_multiplier()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | result | Current tiling multiplier |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the tiling multiplier"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:get_tiling_multiplier())
+```

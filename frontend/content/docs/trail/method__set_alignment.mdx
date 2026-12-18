@@ -1,0 +1,35 @@
+---
+title: self:set_alignment
+description: Sets how the trail is oriented
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_alignment(
+    mode
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`particle.trail.alignment`](/docs/trail/enum/alignment) | mode | Alignment to apply |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Draw a flat trail"
+local entity = particle.trail.create()
+
+entity:set_alignment(particle.trail.alignment.LOCAL)
+```

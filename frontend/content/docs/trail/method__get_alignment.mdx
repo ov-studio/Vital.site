@@ -1,0 +1,32 @@
+---
+title: self:get_alignment
+description: Retrieves how the trail is oriented
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_alignment()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`particle.trail.alignment`](/docs/trail/enum/alignment) | result | Current alignment |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the alignment"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:get_alignment())
+```

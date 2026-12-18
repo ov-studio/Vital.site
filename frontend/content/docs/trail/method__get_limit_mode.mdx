@@ -1,0 +1,32 @@
+---
+title: self:get_limit_mode
+description: Retrieves how the length of the trail is limited
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_limit_mode()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`particle.trail.limit_mode`](/docs/trail/enum/limit_mode) | result | Current limit mode |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the limit mode"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:get_limit_mode())
+```

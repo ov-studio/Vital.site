@@ -1,0 +1,32 @@
+---
+title: self:get_min_section_length
+description: Retrieves the distance between trail sections
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_min_section_length()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | result | Distance between sections in world units |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the section length"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:get_min_section_length())
+```

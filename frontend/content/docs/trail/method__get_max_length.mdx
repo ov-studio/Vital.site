@@ -1,0 +1,32 @@
+---
+title: self:get_max_length
+description: Retrieves the maximum length of the trail
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_max_length()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `float` | result | Maximum trail length in world units |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the maximum length"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:get_max_length())
+```

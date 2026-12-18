@@ -1,0 +1,36 @@
+---
+title: self:set_limit_mode
+description: Sets how the length of the trail is limited
+badge: client
+---
+
+### Syntax
+
+```lua
+local status = self:set_limit_mode(
+    mode
+)
+```
+
+### Parameters
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`particle.trail.limit_mode`](/docs/trail/enum/limit_mode) | mode | Limit mode to apply |
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| `bool` | status | `true` on successful execution, `false` otherwise |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Limit a trail by length"
+local entity = particle.trail.create()
+
+entity:set_limit_mode(particle.trail.limit_mode.MAX_LENGTH)
+entity:set_max_length(5)
+```

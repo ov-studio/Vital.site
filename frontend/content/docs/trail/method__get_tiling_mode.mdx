@@ -1,0 +1,32 @@
+---
+title: self:get_tiling_mode
+description: Retrieves how a texture is mapped along the trail
+badge: client
+---
+
+### Syntax
+
+```lua
+local result = self:get_tiling_mode()
+```
+
+### Parameters
+
+| No parameters are accepted by this function |
+|---------------------------------------------|
+
+### Returns
+
+| Type | Name | Description |
+|------|------|-------------|
+| [`particle.trail.tiling_mode`](/docs/trail/enum/tiling_mode) | result | Current tiling mode |
+
+---
+
+### Examples
+
+```lua lineNumbers title="Get the tiling mode"
+local entity = particle.trail.create()
+
+core.engine.print("info", entity:get_tiling_mode())
+```
