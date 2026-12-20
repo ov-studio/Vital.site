@@ -1,10 +1,10 @@
 import '@/app/global.css';
-import * as lib_page_meta         from '@/lib/page_meta';
 import * as component_overlay     from '@/components/overlay';
 import * as component_navbar      from '@/components/navbar';
 import * as component_footer      from '@/components/footer';
-import * as view_benchmarks       from '@/views/benchmarks';
 import * as component_clientshell from '@/components/clientshell';
+import * as view_benchmarks       from '@/views/benchmarks';
+import * as lib_page_meta         from '@/lib/page_meta';
 
 export const metadata = lib_page_meta.page_meta('benchmarks', '/benchmarks');
 
