@@ -1,10 +1,10 @@
 import '@/app/global.css';
-import * as lib_page_meta         from '@/lib/page_meta';
 import * as component_overlay     from '@/components/overlay';
 import * as component_navbar      from '@/components/navbar';
 import * as component_footer      from '@/components/footer';
-import * as view_news             from '@/views/news/list';
 import * as component_clientshell from '@/components/clientshell';
+import * as view_news             from '@/views/news/list';
+import * as lib_page_meta         from '@/lib/page_meta';
 import * as react                 from 'react';
 
 export const metadata = lib_page_meta.page_meta('news', '/news');
