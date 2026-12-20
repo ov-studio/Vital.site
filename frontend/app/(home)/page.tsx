@@ -2,12 +2,12 @@ import '@/app/global.css';
 import * as component_overlay      from '@/components/overlay';
 import * as component_navbar       from '@/components/navbar';
 import * as component_footer       from '@/components/footer';
+import * as component_clientshell  from '@/components/clientshell';
+import * as component_jsonld       from '@/components/jsonld';
 import * as view_home_hero         from '@/views/home/hero';
 import * as view_home_features     from '@/views/home/features';
 import * as view_home_ethos        from '@/views/home/ethos';
 import * as view_home_contributors from '@/views/home/contributors';
-import * as component_clientshell  from '@/components/clientshell';
-import * as component_jsonld       from '@/components/jsonld';
 import * as lib_hero_slides        from '@/lib/hero_slides';
 
 export default function HomePage() {
