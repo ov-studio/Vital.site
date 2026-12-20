@@ -9,7 +9,7 @@ import * as ui_stat      from '@/ui/stat';
 import * as lib_api_url  from '@/lib/api_url';
 import * as lib_hooks    from '@/lib/hooks';
 import * as react        from 'react';
-import * as lucide      from 'lucide-react';
+import * as lucide       from 'lucide-react';
 import './index.css';
 
 interface ScriptSide {
