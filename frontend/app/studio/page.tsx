@@ -3,7 +3,7 @@ import * as lib_page_meta         from '@/lib/page_meta';
 import * as component_overlay     from '@/components/overlay';
 import * as component_navbar      from '@/components/navbar';
 import * as component_footer      from '@/components/footer';
-import * as component_studio      from '@/components/studio';
+import * as view_studio           from '@/views/studio';
 import * as component_clientshell from '@/components/clientshell';
 
 export const metadata = lib_page_meta.page_meta('studio', '/studio');
@@ -19,7 +19,7 @@ export default function StudioPage() {
           { label: 'Roadmap', href: '/roadmap' }
         ]}
       />
-      <component_studio.Studio/>
+      <view_studio.Studio/>
       <component_footer.Footer/>
     </component_clientshell.ClientShell>
   );

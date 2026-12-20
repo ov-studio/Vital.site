@@ -3,7 +3,7 @@ import * as lib_page_meta         from '@/lib/page_meta';
 import * as component_overlay     from '@/components/overlay';
 import * as component_navbar      from '@/components/navbar';
 import * as component_footer      from '@/components/footer';
-import * as component_faq         from '@/components/faq';
+import * as view_faq              from '@/views/faq';
 import * as component_clientshell from '@/components/clientshell';
 
 export const metadata = lib_page_meta.page_meta('faq', '/faq');
@@ -18,7 +18,7 @@ export default function FAQPage() {
         { label: 'Documentations', href: '/docs' },
         { label: 'Roadmap', href: '/roadmap' }
       ]}/>
-      <component_faq.FAQ/>
+      <view_faq.FAQ/>
       <component_footer.Footer/>
     </component_clientshell.ClientShell>
   );
