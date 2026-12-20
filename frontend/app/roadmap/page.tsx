@@ -1,11 +1,11 @@
 import '@/app/global.css';
-import * as lib_page_meta         from '@/lib/page_meta';
-import * as config_roadmap        from '@/configs/roadmap';
 import * as component_overlay     from '@/components/overlay';
 import * as component_navbar      from '@/components/navbar';
 import * as component_footer      from '@/components/footer';
-import * as view_roadmap          from '@/views/roadmap';
 import * as component_clientshell from '@/components/clientshell';
+import * as view_roadmap          from '@/views/roadmap';
+import * as config_roadmap        from '@/configs/roadmap';
+import * as lib_page_meta         from '@/lib/page_meta';
 import * as lib_anchor            from '@/lib/anchor';
 
 export const metadata = lib_page_meta.page_meta('roadmap', '/roadmap');
