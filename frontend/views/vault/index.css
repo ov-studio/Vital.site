@@ -1,0 +1,133 @@
+#vault {
+  position: relative;
+  min-height: 100dvh;
+}
+
+.vault-intro {
+  display: flex;
+  max-width: none;
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.vault-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  opacity: 0;
+  animation: slide-up var(--anim-dur) var(--anim-delay-2) forwards;
+}
+
+.ui-filter.vault-filter-tags {
+  flex: 1;
+  min-width: 0;
+}
+
+.vault-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  opacity: 0;
+  animation: slide-up var(--anim-dur) var(--anim-delay-4) forwards;
+}
+
+.vault-card-banner,
+.vault-modal-banner {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  background: var(--bg6);
+  overflow: hidden;
+}
+.vault-card-banner  { aspect-ratio: 16 / 7; }
+.vault-modal-banner { aspect-ratio: 16 / 6; }
+
+.vault-card-banner img,
+.vault-modal-banner img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .225s ease; }
+.vault-card:hover .vault-card-banner img { transform: scale(1.05); transition: transform .4s ease; }
+
+.vault-card-banner-placeholder,
+.vault-modal-banner-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--bg6) 0%, var(--bg6) 100%);
+}
+.vault-card-banner-placeholder  svg { opacity: .12; }
+.vault-modal-banner-placeholder svg { opacity: .1; }
+
+.vault-card-featured-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+.vault-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 24px 20px;
+}
+
+.vault-card-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.vault-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--b10);
+}
+
+.vault-spin {
+  vertical-align: -2px;
+  margin-right: 4px;
+  animation: spin .8s linear infinite;
+}
+
+.vault-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  color: var(--dark);
+}
+.vault-loading .vault-spin { margin-right: 0; }
+
+.ui-btn.is-busy {
+  opacity: 0.7;
+}
+
+.vault-intro .sec-link {
+  background: none;
+  border: none;
+  padding: 0 0 4px;
+}
+.vault-intro .sec-link:hover {
+  color: var(--brand-neon-core);
+}
+
+
+/* ── @media ── */
+@media (max-width: 1100px) {
+  .vault-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 960px) {
+  .vault-intro             { flex-direction: column; }
+  .vault-grid              { grid-template-columns: 1fr; }
+  .vault-filters           { flex-direction: column; align-items: stretch; }
+  .vault-filter-tags       { order: 1; }
+  .vault-search            { order: 2; width: 100%; margin: 12px 0 0; }
+  .vault-search input,
+  .vault-search input:focus,
+  .vault-search input:not(:placeholder-shown) { padding: 8px 12px 8px 30px; width: 100%; }
+}

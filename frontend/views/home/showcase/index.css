@@ -1,0 +1,148 @@
+.deck {
+  width: 100%;
+  max-width: 525px;
+  margin-left: auto;
+}
+
+.deck-stack {
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+.dcard {
+  --step: 24px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% - 72px);
+  height: calc(100% - 72px);
+  padding: 0;
+  border: 0;
+  background: var(--bg);
+  clip-path: var(--clip-cut);
+  font-family: var(--font-geist), sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transform: translate(calc(var(--d) * var(--step)), calc(var(--d) * var(--step) * -1));
+  filter: brightness(calc(1 - var(--d) * .14));
+  transition:
+    transform .6s cubic-bezier(.4, 0, .2, 1),
+    filter .6s ease,
+    opacity .5s ease,
+    background .6s ease;
+}
+.dcard.is-front { 
+  background: var(--brand-neon-core);
+  cursor: default;
+}
+.dcard.is-hidden { 
+  opacity: 0; 
+  pointer-events: none; 
+}
+
+.dcard-face {
+  position: absolute;
+  inset: var(--frame-border);
+  overflow: hidden;
+  background-color: var(--bg7);
+  background-image: var(--img), linear-gradient(160deg, hsl(220, 40%, 15%), hsl(250, 21%, 7%));
+  background-size: cover;
+  background-position: center;
+  clip-path: var(--clip-cut);
+}
+.dcard-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+.dcard-tag {
+  position: absolute;
+  top: 2px;
+  left: 18px;
+  z-index: 2;
+  height: 24px;
+  font-size: .62rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 24px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--dim);
+  transition: color .3s;
+}
+.dcard.is-front .dcard-tag { color: var(--w80); }
+
+.dcard-body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: block;
+  padding: 0 16px 16px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .4s ease, transform .5s ease;
+}
+.dcard.is-front .dcard-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: .25s;
+}
+
+.dcard-title {
+  display: block;
+  margin-bottom: 8px;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--brand-neon-core);
+}
+
+.dcard-desc {
+  display: block;
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.65;
+  color: var(--w80);
+}
+
+.dcard-mention {
+  font-weight: 700;
+  color: #fff;
+}
+
+.dcard-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 2px;
+  background: var(--blue);
+  transform-origin: left;
+  animation: dcard-fill linear forwards;
+}
+.deck.is-paused .dcard-bar { animation-play-state: paused; }
+
+
+/* ── @keyframes ── */
+@keyframes dcard-fill {
+  from { transform: scaleX(0) }
+  to   { transform: scaleX(1) }
+}
+
+
+/* ── @media ── */
+@media (max-width: 1100px) {
+  .deck { margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dcard, .dcard-body { transition: none; }
+}
