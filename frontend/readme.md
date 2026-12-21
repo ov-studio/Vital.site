@@ -47,9 +47,10 @@ Listed in the same order as the roadmap:
 - **`app/roadmap`** — roadmap page with auto-calculated completion scores
 - **`app/tos`** — terms of service page
 - **`app/og`** — brand link-preview (OG) images for every page and docs page
+- **`configs`** — page-level configuration (pages, footer, home, roadmap, tos) plus shared configs synced from `shared/`
+- **`views`** — page-level UI and styles for each route, imported by the `app/` pages
 - **`components`** — shared UI components
 - **`ui`** — generic UI primitives, mirrored to `public/cdn/ui/` for reuse by `Vital.kit` / `Vital.vault`
-- **`configs`** — page-level configuration (pages, footer, home, roadmap, tos) plus shared configs synced from `shared/`
 - **`content/docs`** — MDX source files for all documentation
 - **`lib`** — shared utilities
 
