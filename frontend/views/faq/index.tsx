@@ -93,7 +93,6 @@ export function FAQ() {
         label="FAQ"
         title={<>Questions,<br/>Concerns & <span>Answers</span></>}
         intro={config_pages.pages.faq.description}
-        introClassName="faq-intro"
       />
 
       <div className="faq-body">
