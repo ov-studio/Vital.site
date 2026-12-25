@@ -4,30 +4,12 @@ import * as ui_avatar    from '@/ui/avatar';
 import * as ui_wallpaper from '@/ui/wallpaper';
 import * as ui_empty     from '@/ui/empty';
 import * as lib_api_url  from '@/lib/api_url';
+import * as lib_git_user from '@/lib/git_user';
 import * as react        from 'react';
 import * as lucide       from 'lucide-react';
 import './index.css';
 
-interface ContributorInfo {
-  login:         string;
-  avatar_url:    string;
-  profile_url:   string;
-  contributions: number;
-  repos:         string[];
-}
-
-interface SponsorInfo {
-  login:       string;
-  avatar_url:  string;
-  profile_url: string;
-}
-
-interface ContributorsData {
-  developers: ContributorInfo[];
-  sponsors:   SponsorInfo[];
-}
-
-function Person({ login, avatar_url, profile_url, note }: SponsorInfo & { note: string }) {
+function Person({ login, avatar_url, profile_url, note }: lib_git_user.GitUser & { note: string }) {
   return (
     <a href={profile_url} target="_blank" rel="noreferrer" className="contrib-avatar">
       <ui_avatar.Avatar src={avatar_url} alt={login} size="fill" ring={4} tone="mid" lazy/>
@@ -40,16 +22,16 @@ function Person({ login, avatar_url, profile_url, note }: SponsorInfo & { note: 
 }
 
 export function Contributors() {
-  const [data, setData] = react.useState<ContributorsData | null>(null);
+  const [data, setData] = react.useState<lib_git_user.ContributorsData | null>(null);
 
   react.useEffect(() => {
     fetch(lib_api_url.get_api_url('/contributors'))
       .then((r) => r.json())
+      .catch(() => null)
       .then((json) => setData({
-        developers: Array.isArray(json?.developers) ? json.developers : [],
-        sponsors:   Array.isArray(json?.sponsors)   ? json.sponsors   : []
-      }))
-      .catch(() => setData({ developers: [], sponsors: [] }));
+        developers: json?.developers ?? [],
+        sponsors:   json?.sponsors   ?? []
+      }));
   }, []);
 
   return (
