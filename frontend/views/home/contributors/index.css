@@ -33,7 +33,7 @@
   font-weight: 800;
 }
 
-.contrib-group + .contrib-group { margin-top: 30px; }
+.contrib-group + .contrib-group { margin-top: 34px; }
 .contrib-group h3 {
   margin: 0 0 4px;
   font-family: var(--font-geist), sans-serif;
