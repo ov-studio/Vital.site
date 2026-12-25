@@ -49,7 +49,6 @@
 }
 .ws-page--gate .page-head {
   align-self: start;
-  margin-bottom: 32px;
 }
 .ws-page--gate .ws-gate {
   width: 100%;
@@ -158,10 +157,6 @@
   padding-bottom: 10px;
   line-height: 1.3;
   animation: slide-up var(--anim-dur) var(--anim-delay-3) forwards;
-}
-
-.ws-page .page-head + .sec-title {
-  margin-top: 0;
 }
 
 .ws-page .sec-title + .ui-divider {
