@@ -4,8 +4,6 @@
   z-index: 0;
 }
 
-.faq-intro { margin-bottom: 80px; }
-
 .faq-body {
   display: flex;
   flex-direction: column;
@@ -98,7 +96,6 @@
 
 /* ── @media ── */
 @media (max-width: 960px) {
-  .faq-intro { margin-bottom: 60px; }
   .faq-body  { gap: 60px; }
   .fcard-head { padding: 18px; }
   .fcard--open .fcard-answer { padding: 14px 18px 20px; }
