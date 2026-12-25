@@ -85,7 +85,7 @@ Posts live in [`Vital.news`](https://github.com/ov-studio/Vital.news) as `.mdx` 
 
 Listed in the same order as the roadmap:
 
-- **`lib`** — Redis, cache, rate-limit, auth sessions, GitHub App, vault publish, applications, news index, staff list
+- **`lib`** — Redis, cache, rate-limit, auth sessions, GitHub App, vault publish, applications, news index
 - **`app/route.ts`** — API status check
 - **`app/auth/github`** — OAuth start + callback
 - **`app/build`** — latest sandbox release info
