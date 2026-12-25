@@ -1,5 +1,5 @@
 import * as config_site    from '@/configs/site';
-import      sponsor_logins from '@/configs/sponsors.json';
+import      config_sponsor from '@/configs/sponsors.json';
 import * as lib_api_cache  from '@/lib/api_cache';
 import * as lib_git_user   from '@/lib/git_user';
 
@@ -63,7 +63,7 @@ async function fetch_developers(): Promise<lib_git_user.Developer[]> {
 
 async function fetch_sponsors(): Promise<lib_git_user.GitUser[]> {
   const unique = new Map<string, string>();
-  for (const entry of sponsor_logins as string[]) {
+  for (const entry of config_sponsor as string[]) {
     const login = entry.trim();
     if (login) unique.set(login.toLowerCase(), login);
   }
