@@ -33,13 +33,13 @@
   font-weight: 800;
 }
 
-.contrib-group + .contrib-group { margin-top: 36px; }
+.contrib-group + .contrib-group { margin-top: 46px; }
 .contrib-group h3 {
   margin: 0 0 4px;
   font-family: var(--font-geist), sans-serif;
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 800;
-  color: var(--blue);
+  color: var(--brand-neon-core);
 }
 .contrib-group p {
   margin: 0 0 16px;
