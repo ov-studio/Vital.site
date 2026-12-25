@@ -87,7 +87,7 @@ h2 span { color: var(--blue) }
 }
 .sec-head--intro { margin-bottom: 20px; }
 .page-head {
-  margin-bottom: 70px;
+  margin-bottom: 80px;
   opacity: 0;
   animation: slide-up var(--anim-dur) var(--anim-delay-head) forwards;
 }
