@@ -6,6 +6,7 @@ app/global.css
 app/theme.css
 configs/masterlist.tsx
 configs/site.tsx
+configs/sponsors.json
 configs/staff.json
 configs/vault.tsx
 configs/workspace.tsx
