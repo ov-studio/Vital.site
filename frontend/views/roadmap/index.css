@@ -5,7 +5,6 @@
 }
 
 .roadmap-summary {
-  margin-bottom: 80px;
   opacity: 0;
   animation: slide-up var(--anim-dur) var(--anim-delay-intro) forwards;
 }
