@@ -18,7 +18,7 @@
   flex-direction: column;
   gap: 14px;
   max-width: 760px;
-  margin: 0 0 36px;
+  margin: 0 0 40px;
 }
 .studio-note p {
   font-family: var(--font-geist), sans-serif;
@@ -33,7 +33,7 @@
   font-weight: 800;
 }
 
-.contrib-group + .contrib-group { margin-top: 34px; }
+.contrib-group + .contrib-group { margin-top: 36px; }
 .contrib-group h3 {
   margin: 0 0 4px;
   font-family: var(--font-geist), sans-serif;
