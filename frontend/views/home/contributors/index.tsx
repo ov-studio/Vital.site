@@ -62,31 +62,33 @@ export function Contributors() {
           </p>
         </div>
 
-        <div className="contrib-group rev">
-          <h3>Developers</h3>
-          <p>People who have committed code to our repositories.</p>
-          <div className="contrib-grid">
-            {data?.developers.map((c) => (
-              <Person key={c.login} {...c} note={`${c.contributions} commit${c.contributions === 1 ? '' : 's'}`}/>
-            ))}
-
-            {data && data.developers.length === 0 && (
-              <ui_empty.EmptyState icon={<lucide.UserRoundX size={24} strokeWidth={2.5}/>}>
-                No contributors found
-              </ui_empty.EmptyState>
-            )}
-          </div>
-        </div>
-
-        {data && data.sponsors.length > 0 && (
+        <div className="rev">
           <div className="contrib-group">
-            <h3>Sponsors</h3>
-            <p>People who support the project’s development financially.</p>
+            <h3>Developers</h3>
+            <p>People who have committed code to our repositories.</p>
             <div className="contrib-grid">
-              {data.sponsors.map((s) => <Person key={s.login} {...s} note="Sponsor"/>)}
+              {data?.developers.map((c) => (
+                <Person key={c.login} {...c} note={`${c.contributions} commit${c.contributions === 1 ? '' : 's'}`}/>
+              ))}
+
+              {data && data.developers.length === 0 && (
+                <ui_empty.EmptyState icon={<lucide.UserRoundX size={24} strokeWidth={2.5}/>}>
+                  No contributors found
+                </ui_empty.EmptyState>
+              )}
             </div>
           </div>
-        )}
+
+          {data && data.sponsors.length > 0 && (
+            <div className="contrib-group">
+              <h3>Sponsors</h3>
+              <p>People who support the project’s development financially.</p>
+              <div className="contrib-grid">
+                {data.sponsors.map((s) => <Person key={s.login} {...s} note="Sponsor"/>)}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
