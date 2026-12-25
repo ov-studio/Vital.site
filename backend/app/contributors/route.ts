@@ -1,7 +1,7 @@
-import * as config_site   from '@/configs/site';
-import sponsor_logins     from '@/configs/sponsors.json';
-import * as lib_api_cache from '@/lib/api_cache';
-import * as lib_git_user  from '@/lib/git_user';
+import * as config_site    from '@/configs/site';
+import      sponsor_logins from '@/configs/sponsors.json';
+import * as lib_api_cache  from '@/lib/api_cache';
+import * as lib_git_user   from '@/lib/git_user';
 
 interface GithubContributor extends lib_git_user.GithubUser {
   contributions: number;
