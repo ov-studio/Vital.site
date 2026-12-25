@@ -63,7 +63,7 @@ export function Contributors() {
         </div>
 
         <div className="contrib-group rev">
-          <h3>Source contributors</h3>
+          <h3>Developers</h3>
           <p>People who have committed code to our repositories.</p>
           <div className="contrib-grid">
             {data?.developers.map((c) => (
