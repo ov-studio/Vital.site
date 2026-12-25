@@ -440,8 +440,7 @@ export const Roadmap: RoadmapSection[] = build([
           { label: '[Shared] API: self:look_at_from_position',          status: 'completed' },
           { label: '[Shared] API: self:play_animation_layer',           status: 'completed' },
           { label: '[Shared] API: self:stop_animation_layer',           status: 'completed' },
-          { label: 'Skeleton & bone transforms',                        status: 'partial'   },
-          { label: 'LOD (Level of Detail) control',                     status: 'completed' }
+          { label: 'Skeleton & bone transforms',                        status: 'partial'   }
         ]
       },
       {
