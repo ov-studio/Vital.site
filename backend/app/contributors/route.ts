@@ -1,30 +1,9 @@
 import * as config_site   from '@/configs/site';
 import sponsor_logins     from '@/configs/sponsors.json';
 import * as lib_api_cache from '@/lib/api_cache';
+import * as lib_git_user  from '@/lib/git_user';
 
-interface ContributorInfo {
-  login:         string;
-  avatar_url:    string;
-  profile_url:   string;
-  contributions: number;
-  repos:         string[];
-}
-
-interface SponsorInfo {
-  login:       string;
-  avatar_url:  string;
-  profile_url: string;
-}
-
-interface ContributorsData {
-  developers: ContributorInfo[];
-  sponsors:   SponsorInfo[];
-}
-
-interface GithubContributor {
-  login:         string;
-  avatar_url:    string;
-  html_url:      string;
+interface GithubContributor extends lib_git_user.GithubUser {
   contributions: number;
   type:          string;
 }
@@ -34,10 +13,7 @@ async function fetch_all_pages<T>(url_base: string): Promise<T[]> {
   let page = 1;
 
   while (true) {
-    const res = await fetch(`${url_base}${url_base.includes('?') ? '&' : '?'}per_page=100&page=${page}`, {
-      cache:   'no-store',
-      headers: config_site.info.api.github_headers
-    });
+    const res = await lib_git_user.fetch_github(`${url_base}${url_base.includes('?') ? '&' : '?'}per_page=100&page=${page}`);
     if (!res.ok) throw new Error(`GitHub responded ${res.status} for ${url_base}`);
 
     const batch: T[] = await res.json();
@@ -48,59 +24,20 @@ async function fetch_all_pages<T>(url_base: string): Promise<T[]> {
   return results;
 }
 
-async function fetch_sponsor(login: string): Promise<SponsorInfo | null> {
-  const fallback: SponsorInfo = {
-    login,
-    avatar_url:  `https://github.com/${login}.png`,
-    profile_url: `https://github.com/${login}`
-  };
-
-  try {
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(login)}`, {
-      cache:   'no-store',
-      headers: config_site.info.api.github_headers
-    });
-    if (res.status === 404) {
-      console.warn(`[Contributors] unknown sponsor: ${login}`);
-      return null;
-    }
-    if (!res.ok) throw new Error(`GitHub responded ${res.status}`);
-
-    const user: { login: string; avatar_url: string; html_url: string } = await res.json();
-    return {
-      login:       user.login,
-      avatar_url:  user.avatar_url,
-      profile_url: user.html_url
-    };
-  }
-  catch (err) {
-    console.error(`[Contributors] sponsor lookup failed for ${login}:`, err);
-    return fallback;
-  }
-}
-
-async function fetch_developers(): Promise<ContributorInfo[]> {
+async function fetch_developers(): Promise<lib_git_user.Developer[]> {
   const repos = Object.values(config_site.info.git);
   const per_repo = await Promise.all(
     repos.map(async ({ user, repo }) => {
-      try {
-        const contributors = await fetch_all_pages<GithubContributor>(`https://api.github.com/repos/${user}/${repo}/contributors`);
-        return { 
-          repo, 
-          contributors 
-        };
-      }
-      catch (err) {
-        console.error(`[Contributors] failed for ${repo}:`, err);
-        return { 
-          repo, 
-          contributors: [] as GithubContributor[] 
-        };
-      }
+      const contributors = await fetch_all_pages<GithubContributor>(`https://api.github.com/repos/${user}/${repo}/contributors`)
+        .catch((err) => {
+          console.error(`[Contributors] failed for ${repo}:`, err);
+          return [] as GithubContributor[];
+        });
+      return { repo, contributors };
     })
   );
 
-  const merged = new Map<string, ContributorInfo>();
+  const merged = new Map<string, lib_git_user.Developer>();
 
   for (const { repo, contributors } of per_repo) {
     for (const c of contributors) {
@@ -113,11 +50,9 @@ async function fetch_developers(): Promise<ContributorInfo[]> {
       }
       else {
         merged.set(c.login, {
-          login:         c.login,
-          avatar_url:    c.avatar_url,
-          profile_url:   c.html_url,
+          ...lib_git_user.to_git_user(c),
           contributions: c.contributions,
-          repos:         [repo],
+          repos:         [repo]
         });
       }
     }
@@ -126,23 +61,23 @@ async function fetch_developers(): Promise<ContributorInfo[]> {
   return Array.from(merged.values()).sort((a, b) => b.contributions - a.contributions);
 }
 
-async function fetch_sponsors(): Promise<SponsorInfo[]> {
+async function fetch_sponsors(): Promise<lib_git_user.GitUser[]> {
   const unique = new Map<string, string>();
   for (const entry of sponsor_logins as string[]) {
     const login = entry.trim();
     if (login) unique.set(login.toLowerCase(), login);
   }
 
-  const sponsors = await Promise.all(Array.from(unique.values(), fetch_sponsor));
-  return sponsors.filter((s): s is SponsorInfo => s !== null);
+  const sponsors = await Promise.all(Array.from(unique.values(), lib_git_user.fetch_git_user));
+  return sponsors.filter((user): user is lib_git_user.GitUser => user !== null);
 }
 
-async function fetch_fresh(): Promise<ContributorsData> {
+async function fetch_fresh(): Promise<lib_git_user.ContributorsData> {
   const [developers, sponsors] = await Promise.all([fetch_developers(), fetch_sponsors()]);
   return { developers, sponsors };
 }
 
-const cached_GET = lib_api_cache.create_cached_route<ContributorsData>({
+const cached_GET = lib_api_cache.create_cached_route<lib_git_user.ContributorsData>({
   label:          'Contributors',
   ttl_ms:         config_site.info.api.cache_ttl_ms * 12,
   fetch_fresh,
