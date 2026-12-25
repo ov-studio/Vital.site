@@ -502,7 +502,6 @@ export function Studio() {
           label="Studio"
           title={<>Brand assets,<br/>ready to <span>export.</span></>}
           intro={config_pages.pages.studio.description}
-          introClassName="studio-intro"
         />
 
         <div className="studio-shell anim-in anim-in--3">
