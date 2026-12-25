@@ -1,13 +1,14 @@
-import * as config_site from '@/configs/site';
-import * as lib_api_url from '@/lib/api_url';
-import * as lib_redis   from '@/lib/redis';
-import * as lib_staff   from '@/lib/staff';
-import * as crypto      from 'crypto';
+import * as config_site  from '@/configs/site';
+import      config_staff from '@/configs/staff.json';
+import * as lib_api_url  from '@/lib/api_url';
+import * as lib_redis    from '@/lib/redis';
+import * as crypto       from 'crypto';
 
 const SESSION_TTL_SECONDS = 60 * 60 * 8;
 const GITHUB_AUTHORIZE = 'https://github.com/login/oauth/authorize';
 const GITHUB_TOKEN = 'https://github.com/login/oauth/access_token';
 const GITHUB_USER = 'https://api.github.com/user';
+const STAFF_LOGINS = new Set(config_staff.map((login) => login.trim().toLowerCase()).filter(Boolean));
 
 /** Server-side auth session (login + staff flag). */
 export type AuthSession = {
@@ -32,7 +33,7 @@ export function auth_configured(): boolean {
 
 /** True when the login is in the staff allow-list. */
 export function is_staff_login(login: string): boolean {
-  return lib_staff.is_staff_login(login);
+  return STAFF_LOGINS.has(login.toLowerCase());
 }
 
 /** Generate a random OAuth state string. */
