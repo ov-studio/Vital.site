@@ -87,10 +87,12 @@ h2 span { color: var(--blue) }
 }
 .sec-head--intro { margin-bottom: 20px; }
 .page-head {
-  margin-bottom: 56px;
+  margin-bottom: 70px;
   opacity: 0;
   animation: slide-up var(--anim-dur) var(--anim-delay-head) forwards;
 }
+.page-head > :last-child { margin-bottom: 0; }
+.sw > .page-head + .sec-title { margin-top: 0; }
 
 .sec-link {
   display: flex;
