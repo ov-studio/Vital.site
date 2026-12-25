@@ -33,6 +33,22 @@
   font-weight: 800;
 }
 
+.contrib-group + .contrib-group { margin-top: 36px; }
+.contrib-group h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+.contrib-group p {
+  margin: 0 0 16px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
 .contrib-grid {
   display: flex;
   flex-wrap: wrap;
