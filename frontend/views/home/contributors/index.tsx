@@ -81,7 +81,7 @@ export function Contributors() {
         {data && data.sponsors.length > 0 && (
           <div className="contrib-group">
             <h3>Sponsors</h3>
-            <p>People who support the project’s development.</p>
+            <p>People who support the project’s development financially.</p>
             <div className="contrib-grid">
               {data.sponsors.map((s) => <Person key={s.login} {...s} note="Sponsor"/>)}
             </div>
