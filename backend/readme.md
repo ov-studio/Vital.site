@@ -89,7 +89,7 @@ Listed in the same order as the roadmap:
 - **`app/route.ts`** — API status check
 - **`app/auth/github`** — OAuth start + callback
 - **`app/build`** — latest sandbox release info
-- **`app/contributors`** — contributor list
+- **`app/contributors`** — source contributors and sponsors
 - **`app/stats`** — repository stats
 - **`app/benchmark`** — scripting benchmark results
 - **`app/vault`** — vault list, tree, tags, repos, submit, submissions, share links, banner OG images
