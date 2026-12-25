@@ -16,14 +16,40 @@ interface ContributorInfo {
   repos:         string[];
 }
 
+interface SponsorInfo {
+  login:       string;
+  avatar_url:  string;
+  profile_url: string;
+}
+
+interface ContributorsData {
+  developers: ContributorInfo[];
+  sponsors:   SponsorInfo[];
+}
+
+function Person({ login, avatar_url, profile_url, note }: SponsorInfo & { note: string }) {
+  return (
+    <a href={profile_url} target="_blank" rel="noreferrer" className="contrib-avatar">
+      <ui_avatar.Avatar src={avatar_url} alt={login} size="fill" ring={4} tone="mid" lazy/>
+      <span className="contrib-tip">
+        <strong>{login}</strong>
+        <em>{note}</em>
+      </span>
+    </a>
+  );
+}
+
 export function Contributors() {
-  const [list, setList] = react.useState<ContributorInfo[] | null>(null);
+  const [data, setData] = react.useState<ContributorsData | null>(null);
 
   react.useEffect(() => {
     fetch(lib_api_url.get_api_url('/contributors'))
       .then((r) => r.json())
-      .then((data) => setList(Array.isArray(data) ? data : []))
-      .catch(() => setList([]));
+      .then((json) => setData({
+        developers: Array.isArray(json?.developers) ? json.developers : [],
+        sponsors:   Array.isArray(json?.sponsors)   ? json.sponsors   : []
+      }))
+      .catch(() => setData({ developers: [], sponsors: [] }));
   }, []);
 
   return (
@@ -54,23 +80,31 @@ export function Contributors() {
           </p>
         </div>
 
-        <div className="contrib-grid rev">
-          {list?.map((c) => (
-            <a key={c.login} href={c.profile_url} target="_blank" rel="noreferrer" className="contrib-avatar">
-              <ui_avatar.Avatar src={c.avatar_url} alt={c.login} size="fill" ring={4} tone="mid" lazy/>
-              <span className="contrib-tip">
-                <strong>{c.login}</strong>
-                <em>{c.contributions} commit{c.contributions === 1 ? '' : 's'}</em>
-              </span>
-            </a>
-          ))}
+        <div className="contrib-group rev">
+          <h3>Source contributors</h3>
+          <p>People who have committed code to our repositories.</p>
+          <div className="contrib-grid">
+            {data?.developers.map((c) => (
+              <Person key={c.login} {...c} note={`${c.contributions} commit${c.contributions === 1 ? '' : 's'}`}/>
+            ))}
 
-          {list && list.length === 0 && (
-            <ui_empty.EmptyState icon={<lucide.UserRoundX size={24} strokeWidth={2.5}/>}>
-              No contributors found
-            </ui_empty.EmptyState>
-          )}
+            {data && data.developers.length === 0 && (
+              <ui_empty.EmptyState icon={<lucide.UserRoundX size={24} strokeWidth={2.5}/>}>
+                No contributors found
+              </ui_empty.EmptyState>
+            )}
+          </div>
         </div>
+
+        {data && data.sponsors.length > 0 && (
+          <div className="contrib-group">
+            <h3>Sponsors</h3>
+            <p>People who support the project’s development.</p>
+            <div className="contrib-grid">
+              {data.sponsors.map((s) => <Person key={s.login} {...s} note="Sponsor"/>)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
