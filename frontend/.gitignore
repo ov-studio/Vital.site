@@ -11,6 +11,7 @@ configs/staff.json
 configs/vault.tsx
 configs/workspace.tsx
 lib/api_url.ts
+lib/git_user.ts
 lib/og_sizes.ts
 public/cdn/
 # </sync:shared>
